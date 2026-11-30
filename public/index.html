@@ -256,12 +256,12 @@ window.io = function () {
 <script>(()=>{
 'use strict';
 const $=id=>document.getElementById(id),types=['bucket','schedule','travel','games','questions','feelings','scrapbook','draw','expenses','budget'];
-let me=null,socket=null,items=Object.fromEntries(types.map(t=>[t,[]])),messages=[],onlineIds=new Set(),members=[],scheduleView='today',pendingInstall=null,currentPage='home',expenseSelectedMonth=localDate().slice(0,7),expenseCategoryFilter='all';
-let rivuSwRegistration=null;
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const stamp=s=>new Date(s||Date.now()).toLocaleString([],{month:'short',day:'numeric',hour:'2-digit',minute:'2-digit'});
 const localDate=d=>{let x=d||new Date();return [x.getFullYear(),String(x.getMonth()+1).padStart(2,'0'),String(x.getDate()).padStart(2,'0')].join('-')};
 const entryDate=x=>x.date||(x.createdAt?localDate(new Date(x.createdAt)):localDate());
+let me=null,socket=null,items=Object.fromEntries(types.map(t=>[t,[]])),messages=[],onlineIds=new Set(),members=[],scheduleView='today',pendingInstall=null,currentPage='home',expenseSelectedMonth=localDate().slice(0,7),expenseCategoryFilter='all';
+let rivuSwRegistration=null;
 async function api(url,opts={}){let r=await fetch(url,{...opts,headers:{'Content-Type':'application/json',...(opts.headers||{})},credentials:'same-origin'});let j=await r.json().catch(()=>({}));if(!r.ok)throw Error(j.error||'Request failed');return j}
 function authMessage(t){$('authStatus').textContent=t;$('authStatus').classList.remove('hidden')}
 function showAuth(mode){$('authView').classList.remove('hidden');$('appView').classList.add('hidden');$('loginForm').classList.toggle('hidden',mode!=='login');$('registerForm').classList.toggle('hidden',mode!=='register')}
