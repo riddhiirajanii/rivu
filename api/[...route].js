@@ -19,7 +19,9 @@ const validType = t => [
   "questions",
   "feelings",
   "scrapbook",
-  "draw"
+  "draw",
+  "expenses",
+  "budget"
 ].includes(t);
 
 async function init() {

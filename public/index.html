@@ -69,11 +69,23 @@
 }
 @media(prefers-reduced-motion:reduce){.side{transition:none}.quick-card{transition:none}}
 
+/* RiVu Expense Tracker & ML Dining Advisor Styles */
+.progress-track{width:100%;height:10px;background:#f3e3ea;border-radius:10px;overflow:hidden}
+.progress-fill{height:100%;border-radius:10px;background:linear-gradient(90deg,#9c6880,#b87996);transition:width .4s ease}
+.stat-card{background:#ffffffb8;border:1px solid #f2e2ea;border-radius:14px;padding:12px;text-align:left}
+.pacing-badge{display:inline-flex;align-items:center;padding:5px 12px;border-radius:20px;font-size:11px;font-weight:600;background:#f5eaf0;color:#854e69}
+.rec-card{background:white;border:1px solid #eddfe5;border-radius:15px;padding:14px;display:flex;flex-direction:column;justify-content:space-between;box-shadow:0 2px 8px #75536b06;transition:transform .2s}
+.rec-card:hover{transform:translateY(-2px);border-color:#deb8cb}
+.rec-icon{font-size:26px;margin-bottom:6px}
+.rec-vibe{font-size:10px;letter-spacing:1px;text-transform:uppercase;color:#a58d9a}
+.rec-cost{font-size:12px;font-weight:bold;color:#9b5a7a;margin:4px 0}
+.expense-item{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 0;border-bottom:1px solid #f6edf0;font-size:13px}
+.category-pill{display:inline-block;padding:3px 8px;border-radius:12px;font-size:10px;background:#f6ecf1;color:#8a5770}
 </style></head><body>
 <div id="authView" class="auth"><div class="eyebrow">A SPACE MADE FOR TWO ♡</div><h1>RiVu <span style="font-size:20px">♡</span></h1><p class="muted">Your little universe, now shared across devices.</p><div class="toolbar"><button id="loginTab" class="light">Sign in</button><button id="registerTab" class="light">Create account</button></div><div id="authStatus" class="status hidden"></div>
 <form id="loginForm"><input class="field" name="username" placeholder="Username" required autocomplete="username"><input class="field" name="password" type="password" placeholder="Password" required autocomplete="current-password"><button>Sign in ♡</button></form>
 <form id="registerForm" class="hidden"><input class="field" name="name" placeholder="Your name (e.g. Kavya)" required><input class="field" name="username" placeholder="Choose username (letters/numbers)" required autocomplete="username"><input class="field" name="password" type="password" minlength="10" placeholder="Password (at least 10 characters)" required autocomplete="new-password"><input class="field" name="inviteCode" placeholder="Private RiVu invite code" required><button>Create my account ♡</button></form><p class="muted">Both of you create separate accounts using the same private invite code from the server setup.</p></div>
-<div id="appView" class="app hidden"><aside class="side"><div class="logo">RiVu ♡</div><div class="tagline">our little universe</div><div class="navlabel">OUR LITTLE WORLD</div><nav id="nav"><button class="active" data-page="home">⌂ Home</button><button data-page="bucket">✧ Bucket list</button><button data-page="schedule">☼ Daily plans</button><button data-page="travel">⌁ Travel</button><button data-page="draw">✎ Doodle book</button><button data-page="scrapbook">♡ Scrapbook</button><button data-page="games">♧ Game ideas</button><button data-page="questions">? Question jar</button><button data-page="feelings">☁ Heart dump</button><button data-page="chat">✉ Messages</button></nav><button id="logout" class="light" style="margin-top:22px">Sign out</button></aside><div id="sidebarBackdrop" class="sidebar-backdrop" aria-hidden="true"></div>
+<div id="appView" class="app hidden"><aside class="side"><div class="logo">RiVu ♡</div><div class="tagline">our little universe</div><div class="navlabel">OUR LITTLE WORLD</div><nav id="nav"><button class="active" data-page="home">⌂ Home</button><button data-page="bucket">✧ Bucket list</button><button data-page="schedule">☼ Daily plans</button><button data-page="travel">⌁ Travel</button><button data-page="expenses">💰 Expenses & Dining</button><button data-page="draw">✎ Doodle book</button><button data-page="scrapbook">♡ Scrapbook</button><button data-page="games">♧ Game ideas</button><button data-page="questions">? Question jar</button><button data-page="feelings">☁ Heart dump</button><button data-page="chat">✉ Messages</button></nav><button id="logout" class="light" style="margin-top:22px">Sign out</button></aside><div id="sidebarBackdrop" class="sidebar-backdrop" aria-hidden="true"></div>
 <main><div class="top">
 <button id="mobileMenuToggle" class="mobile-menu-toggle" type="button" aria-label="Open navigation" aria-expanded="false">☰</button>
 <div class="top-welcome"><div class="eyebrow">A SPACE MADE FOR TWO ♡</div><div class="muted" id="welcome"></div></div>
@@ -89,6 +101,7 @@
 <button class="quick-card" data-go="bucket"><span class="quick-icon">♡</span><strong>Bucket list</strong><small>Things we'll do together</small></button>
 <button class="quick-card" data-go="schedule"><span class="quick-icon">☼</span><strong>Daily plans</strong><small>Our everyday moments</small></button>
 <button class="quick-card" data-go="travel"><span class="quick-icon">✈</span><strong>Travel wishlist</strong><small>Places to explore</small></button>
+<button class="quick-card" data-go="expenses"><span class="quick-icon">💰</span><strong>Expense tracker</strong><small>Monthly spend & dining AI</small></button>
 <button class="quick-card" data-go="draw"><span class="quick-icon">✎</span><strong>Doodle book</strong><small>Draw something cute</small></button>
 <button class="quick-card" data-go="scrapbook"><span class="quick-icon">▧</span><strong>Scrapbook</strong><small>Save our memories</small></button>
 <button class="quick-card" data-go="games"><span class="quick-icon">♧</span><strong>Game ideas</strong><small>Things to play together</small></button>
@@ -96,7 +109,7 @@
 <button class="quick-card" data-go="feelings"><span class="quick-icon">☁</span><strong>Heart dump</strong><small>A safe place to share</small></button>
 <button class="quick-card" data-go="chat"><span class="quick-icon">✉</span><strong>Messages</strong><small>Talk to each other</small></button>
 </div></div>
-<div class="grid"><div class="card"><div class="muted">OUR ADVENTURES ✧</div><div class="stat" id="bucketCount">0</div><div class="muted">dreams waiting to happen</div></div><div class="card"><div class="muted">PLACES TO GO ⌁</div><div class="stat" id="travelCount">0</div><div class="muted">places on our map</div></div><div class="card"><div class="muted">LITTLE MEMORIES ♡</div><div class="stat" id="memoryCount">0</div><div class="muted">moments saved</div></div><div class="card"><div class="muted">THINGS TO TRY ♧</div><div class="stat" id="gameCount">0</div><div class="muted">ideas for later</div></div><div class="card"><h3>☀ Today's little plan</h3><div id="homeSchedule" class="muted"></div><button class="light" data-go="schedule">See timetable →</button></div><div class="card"><h3>💌 A little check-in</h3><p class="muted">Have you told each other how you're feeling today?</p><button class="light" data-go="feelings">Open heart dump →</button></div><div class="card wide" style="background:#fbf4f8"><div style="font:20px Georgia;color:#9b6c84">“Even ordinary days become special when they're shared.”</div></div></div></section>
+<div class="grid"><div class="card"><div class="muted">OUR ADVENTURES ✧</div><div class="stat" id="bucketCount">0</div><div class="muted">dreams waiting to happen</div></div><div class="card"><div class="muted">PLACES TO GO ⌁</div><div class="stat" id="travelCount">0</div><div class="muted">places on our map</div></div><div class="card"><div class="muted">LITTLE MEMORIES ♡</div><div class="stat" id="memoryCount">0</div><div class="muted">moments saved</div></div><div class="card"><div class="muted">THINGS TO TRY ♧</div><div class="stat" id="gameCount">0</div><div class="muted">ideas for later</div></div><div class="card"><div class="muted">THIS MONTH'S SPEND 💰</div><div class="stat" id="homeExpenseTotal">$0.00</div><div class="muted" id="homeExpenseRemaining">no budget set</div></div><div class="card"><h3>☀ Today's little plan</h3><div id="homeSchedule" class="muted"></div><button class="light" data-go="schedule">See timetable →</button></div><div class="card"><h3>💌 A little check-in</h3><p class="muted">Have you told each other how you're feeling today?</p><button class="light" data-go="feelings">Open heart dump →</button></div><div class="card wide" style="background:#fbf4f8"><div style="font:20px Georgia;color:#9b6c84">“Even ordinary days become special when they're shared.”</div></div></div></section>
 <section class="section" id="bucket"><div class="eyebrow">THINGS WE'LL DO SOMEDAY</div><h1>Our bucket list ✧</h1><div class="card"><form class="entry" data-kind="bucket"><input class="field" name="text" placeholder="Watch the sunrise together..." required><button>Add +</button></form><div id="bucketList"></div></div></section>
 <section class="section" id="schedule"><div class="eyebrow">OUR DAYS, SIDE BY SIDE</div><h1>Daily plans ☼</h1><div class="card"><h3>Plan a day together</h3><form class="entry" data-kind="schedule"><input class="field" name="date" type="date" required><input class="field" name="time" type="time" required style="max-width:110px"><input class="field" name="text" placeholder="What are we doing?" required><select class="field" name="who" style="max-width:95px"><option>Both</option><option>Me</option><option>Kavya</option></select><button>Add</button></form><div class="schedule-tabs"><button class="active" data-schedule-view="today">Today</button><button class="light" data-schedule-view="upcoming">Upcoming</button><button class="light" data-schedule-view="all">All plans</button></div><div id="scheduleHeading" class="muted"></div><div id="scheduleList"></div></div></section>
 <section class="section" id="travel"><div class="eyebrow">SOMEDAY, SOMEWHERE, US</div><h1>Places to go ⌁</h1><div class="card" style="background:linear-gradient(130deg,#f3e9f7,#fff0ec)">The world is big. Let's see it together. 🌷<form class="entry" data-kind="travel"><input class="field" name="text" placeholder="A place we want to visit..." required><button>Pin it ♡</button></form><div id="travelList"></div></div></section>
@@ -106,8 +119,90 @@
 <section class="section" id="questions"><div class="eyebrow">LET'S BE A LITTLE BRAVER</div><h1>The question jar ?</h1><div class="card"><div class="question" id="prompt">What's one thing you wish I understood about you without having to explain it?</div><button class="light" id="nextQuestion">Pick a question ✧</button><form class="entry" data-kind="questions"><input class="field" name="text" placeholder="Add a question..." required><button>Put in jar</button></form><div id="questionsList"></div></div></section>
 <section class="section" id="feelings"><div class="eyebrow">NO JUDGEMENT, JUST US</div><h1>Heart dump ☁</h1><div class="card"><div class="question">“You don't have to be okay all the time.”</div><form data-kind="feelings"><select class="field" name="who"><option>Me</option><option>Kavya</option></select><textarea class="field" name="text" placeholder="Let it all out..." required></textarea><label class="muted"><input type="checkbox" name="private"> Sensitive entry</label><br><button style="margin-top:10px">Share feelings ♡</button></form><div id="feelingsList"></div></div></section>
 <section class="section" id="chat"><div class="eyebrow">A LITTLE MESSAGE FROM ME TO YOU</div><h1>Our messages ✉</h1><div class="card"><div id="connection" class="muted">Connecting to live chat…</div><button id="notifyEnable" class="light" style="margin:8px 0">Enable message notifications</button><div id="memberStatus" class="muted" style="margin:7px 0 12px"></div><div class="chatbox" id="chatList"></div><form id="chatForm" class="entry"><input class="field" id="chatInput" placeholder="Write a little message..." required><button>Send ♡</button></form></div></section>
+<section class="section" id="expenses">
+<div class="eyebrow">SMART SPENDING FOR TWO ♡</div><h1>Our expenses & dining 💰</h1>
+<div class="card wide" style="background:linear-gradient(130deg,#fff,#fdf4f8)">
+<div style="display:flex;justify-content:space-between;align-items:flex-start;flex-wrap:wrap;gap:12px">
+<div><div class="eyebrow" id="expenseMonthTitle">CURRENT MONTH</div><div style="font:28px Georgia;color:#7d4a65;margin:4px 0" id="expenseMonthSpent">$0.00</div><div class="muted" id="expenseMonthSubtext">Spent so far this month</div></div>
+<div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap"><input type="month" id="expenseMonthPicker" class="field" style="width:auto;margin:0;padding:7px 10px"><button id="openBudgetModal" class="light" type="button">Set monthly limits ⚙</button></div>
+</div>
+<div style="margin:16px 0 10px">
+<div style="display:flex;justify-content:space-between;font-size:12px;margin-bottom:5px"><strong>Overall monthly limit: <span id="budgetOverallText">$0</span></strong><span id="budgetOverallPercent" class="muted">0%</span></div>
+<div class="progress-track"><div id="budgetOverallBar" class="progress-fill" style="width:0%"></div></div>
+</div>
+<div style="margin:12px 0 6px">
+<div style="display:flex;justify-content:space-between;font-size:12px;margin-bottom:5px"><strong>🍽️ Eating out / Dining budget: <span id="budgetDiningText">$0</span></strong><span id="budgetDiningPercent" class="muted">0%</span></div>
+<div class="progress-track"><div id="budgetDiningBar" class="progress-fill" style="width:0%;background:linear-gradient(90deg,#e8a3b8,#b87996)"></div></div>
+</div>
+<div class="grid" style="margin-top:14px">
+<div class="stat-card"><div class="muted">REMAINING FOR MONTH</div><div style="font:22px Georgia;color:#5a7f65" id="expenseRemainingOverall">$0.00</div><small class="muted" id="expenseDailySafe">$0/day safe spend</small></div>
+<div class="stat-card"><div class="muted">DINING BUDGET LEFT</div><div style="font:22px Georgia;color:#a45f7c" id="expenseRemainingDining">$0.00</div><small class="muted" id="expenseDiningPerOuting">for outings & eating out</small></div>
+</div>
+</div>
+
+<div class="card wide" style="background:linear-gradient(135deg,#fcf7fa,#fdf3f0);border:1px solid #ebd3de">
+<div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:10px">
+<div><span class="pill" style="background:#fff">🤖 SMART DINING & OUTING ADVISOR</span><h3 style="margin:6px 0 2px;color:#704b61">Personalized Date & Food Recommendations</h3></div>
+<span id="expensePacingBadge" class="pacing-badge">Calculating pacing...</span>
+</div>
+<p class="muted" id="expenseMLForecast" style="margin:4px 0 14px">Our ML recommendation system analyzes your monthly burn rate and remaining dining limit to guide your next dates.</p>
+<div id="expenseRecommendationsGrid" class="grid" style="grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:10px"></div>
+<div id="expenseBalanceInsight" style="margin-top:14px;padding:10px 14px;background:#ffffffa8;border-radius:12px;font-size:12px;display:flex;align-items:center;gap:10px">
+<span style="font-size:20px">⚖️</span><div id="expenseBalanceText" class="muted">Log your first transactions to see your fair share & spending balance!</div>
+</div>
+</div>
+
+<div class="card wide">
+<h3>Log an expense ♡</h3>
+<form class="entry" data-kind="expenses" id="expenseForm" style="display:flex;flex-wrap:wrap;gap:8px">
+<input class="field" name="text" placeholder="Description (e.g. Pasta Bar dinner, Groceries)" required style="flex:2 1 200px">
+<input class="field" name="amount" type="number" step="0.01" min="0.01" placeholder="Amount (e.g. 35.50)" required style="flex:1 1 110px">
+<select class="field" name="category" style="flex:1 1 140px" required>
+<option value="dining">🍽️ Dining & Cafes</option>
+<option value="groceries">🛒 Groceries & Snacks</option>
+<option value="date">🎬 Dates & Fun</option>
+<option value="travel">✈️ Travel & Rides</option>
+<option value="shopping">🎁 Shopping & Gifts</option>
+<option value="bills">🏡 Bills & Home</option>
+<option value="other">✧ Other</option>
+</select>
+<select class="field" name="paidBy" id="expensePaidBySelect" style="flex:1 1 120px">
+<option value="Both">Paid: Split (50/50)</option>
+<option value="Me">Paid: Me</option>
+<option value="Partner">Paid: Partner</option>
+</select>
+<input class="field" name="date" type="date" id="expenseDateInput" style="flex:1 1 120px">
+<input class="field" name="note" placeholder="Add a sweet note (optional)" style="flex:3 1 200px">
+<button style="flex:1 1 120px">Add expense +</button>
+</form>
+</div>
+
+<div class="grid">
+<div class="card">
+<h3>Monthly category breakdown</h3>
+<div id="expenseCategoryList" style="margin-top:10px"></div>
+</div>
+<div class="card">
+<div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px">
+<h3 style="margin:0">Transactions</h3>
+<select id="expenseFilterCategory" class="field" style="width:auto;margin:0;padding:4px 8px;font-size:11px">
+<option value="all">All categories</option>
+<option value="dining">🍽️ Dining & Cafes</option>
+<option value="groceries">🛒 Groceries & Snacks</option>
+<option value="date">🎬 Dates & Fun</option>
+<option value="travel">✈️ Travel & Rides</option>
+<option value="shopping">🎁 Shopping & Gifts</option>
+<option value="bills">🏡 Bills & Home</option>
+<option value="other">✧ Other</option>
+</select>
+</div>
+<div id="expenseList" style="max-height:420px;overflow-y:auto"></div>
+</div>
+</div>
+</section>
 <div class="foot">made with love, for RiVu ♡</div></main></div>
 <div id="profileModal" class="modal hidden"><div class="modal-card"><div style="display:flex;justify-content:space-between;align-items:center"><h2>Your profile ♡</h2><button id="profileClose" class="light">Close</button></div><form id="profileForm"><label class="muted">Display name</label><input class="field" name="name" id="profileName" maxlength="50" required><label class="muted">Profile picture</label><input class="field" type="file" id="profilePhoto" accept="image/png,image/jpeg,image/webp,image/gif"><div id="profilePreview" style="margin:10px 0"></div><button>Save profile</button></form><p class="muted">Your profile is visible to the other person in your RiVu space.</p></div></div>
+<div id="budgetModal" class="modal hidden"><div class="modal-card"><div style="display:flex;justify-content:space-between;align-items:center"><h2>Monthly Spending Limits ♡</h2><button id="budgetClose" class="light" type="button">Close</button></div><p class="muted" style="margin:8px 0 16px">Set your total monthly limit and dining target so RiVu's recommendation engine can guide your daily allowances and recommend dining outings.</p><form id="budgetForm"><label class="muted">Month</label><input class="field" type="month" name="month" id="budgetMonthField" required><label class="muted">Total Monthly Spending Limit ($)</label><input class="field" type="number" step="1" min="1" name="monthlyLimit" id="budgetOverallField" placeholder="e.g. 500" required><label class="muted">Dining / Eating Out Limit ($)</label><input class="field" type="number" step="1" min="1" name="diningLimit" id="budgetDiningField" placeholder="e.g. 200" required><p class="muted" style="font-size:11px">💡 RiVu's recommendation engine uses your dining limit to guide how many times and where you can eat out each week.</p><button style="margin-top:12px;width:100%">Save limits ♡</button></form></div></div>
 
 <script>
 /* RiVu Vercel transport: authenticated HTTP polling replaces a long-lived Socket.IO server. */
@@ -160,8 +255,8 @@ window.io = function () {
 </script>
 <script>(()=>{
 'use strict';
-const $=id=>document.getElementById(id),types=['bucket','schedule','travel','games','questions','feelings','scrapbook','draw'];
-let me=null,socket=null,items=Object.fromEntries(types.map(t=>[t,[]])),messages=[],onlineIds=new Set(),members=[],scheduleView='today',pendingInstall=null,currentPage='home';
+const $=id=>document.getElementById(id),types=['bucket','schedule','travel','games','questions','feelings','scrapbook','draw','expenses','budget'];
+let me=null,socket=null,items=Object.fromEntries(types.map(t=>[t,[]])),messages=[],onlineIds=new Set(),members=[],scheduleView='today',pendingInstall=null,currentPage='home',expenseSelectedMonth=localDate().slice(0,7),expenseCategoryFilter='all';
 let rivuSwRegistration=null;
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const stamp=s=>new Date(s||Date.now()).toLocaleString([],{month:'short',day:'numeric',hour:'2-digit',minute:'2-digit'});
@@ -205,6 +300,15 @@ function paintProfile(){
  $('profileName').value=me.name;
  $('profilePreview').innerHTML=`<img src="${me.avatar||avatarSvg(me.name)}" class="profile-img" style="width:68px;height:68px">`;
  renderMembers();
+ updateExpensePaidByOptions();
+}
+function updateExpensePaidByOptions(){
+ const sel=$('expensePaidBySelect');
+ if(!sel)return;
+ const partner=(members||[]).find(m=>m.id!==me?.id);
+ const myName=me?.name||'Me';
+ const partnerName=partner?.name||'Partner';
+ sel.innerHTML=`<option value="Both">Paid: Split (50/50)</option><option value="${esc(myName)}">Paid: ${esc(myName)}</option><option value="${esc(partnerName)}">Paid: ${esc(partnerName)}</option>`;
 }
 function avatarSvg(name){return 'data:image/svg+xml,'+encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" width="80" height="80"><rect width="80" height="80" rx="40" fill="#f1d5df"/><text x="50%" y="55%" text-anchor="middle" font-size="34" fill="#995b76" font-family="Georgia">${esc((name||'?').slice(0,1).toUpperCase())}</text></svg>`)}
 function renderMembers(){
@@ -274,10 +378,293 @@ function renderSchedule(){
  let todays=sorted.filter(x=>entryDate(x)===today);
  $('homeSchedule').innerHTML=todays.length?todays.map(x=>`<div style="padding:4px 0">${esc(x.time||'')} · ${esc(x.text)} <span class="muted">(${esc(x.who||'Both')})</span></div>`).join(''):'Nothing planned for today. Add something sweet ♡';
 }
+const catMeta = {
+ dining: { name: 'Dining & Cafes', icon: '🍽️', color: '#b87996' },
+ groceries: { name: 'Groceries & Snacks', icon: '🛒', color: '#7ab58d' },
+ date: { name: 'Dates & Fun', icon: '🎬', color: '#e07a9b' },
+ travel: { name: 'Travel & Rides', icon: '✈️', color: '#5f9eb8' },
+ shopping: { name: 'Shopping & Gifts', icon: '🎁', color: '#a672bb' },
+ bills: { name: 'Bills & Home', icon: '🏡', color: '#8d7890' },
+ other: { name: 'Other', icon: '✧', color: '#a58d9a' }
+};
+const fmt = n => '$' + Number(n||0).toLocaleString(undefined,{minimumFractionDigits:2,maximumFractionDigits:2});
+const fmt0 = n => '$' + Math.round(Number(n||0)).toLocaleString();
+
+function getExpenseML(selectedMonth){
+ const curMonth = selectedMonth || expenseSelectedMonth || localDate().slice(0,7);
+ const allExp = items.expenses || [];
+ const monthExp = allExp.filter(x => (x.date || x.createdAt || '').slice(0,7) === curMonth);
+ const budgets = items.budget || [];
+ const activeBudget = budgets.find(b => b.month === curMonth) || budgets[0] || { monthlyLimit: 0, diningLimit: 0 };
+ const monthlyLimit = Number(activeBudget.monthlyLimit || 0);
+ const diningLimit = Number(activeBudget.diningLimit || 0);
+
+ const now = new Date();
+ const [yr, mo] = curMonth.split('-').map(Number);
+ const isCurMonth = (now.getFullYear() === yr && (now.getMonth() + 1) === mo);
+ const totalDays = new Date(yr, mo, 0).getDate();
+ const curDay = isCurMonth ? now.getDate() : totalDays;
+ const daysRemaining = isCurMonth ? Math.max(1, totalDays - curDay) : 1;
+ const daysElapsed = Math.max(1, curDay);
+
+ let totalSpent = 0, diningSpent = 0, categoryTotals = {}, memberTotals = {};
+ for(const exp of monthExp){
+  const amt = Math.max(0, parseFloat(exp.amount) || 0);
+  totalSpent += amt;
+  const cat = exp.category || 'other';
+  categoryTotals[cat] = (categoryTotals[cat] || 0) + amt;
+  if(cat === 'dining') diningSpent += amt;
+  const paid = exp.paidBy || 'Both';
+  memberTotals[paid] = (memberTotals[paid] || 0) + amt;
+ }
+
+ const dailyVelocity = totalSpent / daysElapsed;
+ const diningVelocity = diningSpent / daysElapsed;
+ const projectedTotal = dailyVelocity * totalDays;
+ const projectedDining = diningVelocity * totalDays;
+
+ const remainingTotal = monthlyLimit > 0 ? (monthlyLimit - totalSpent) : 0;
+ const remainingDining = diningLimit > 0 ? (diningLimit - diningSpent) : 0;
+
+ const safeDailyTotal = remainingTotal > 0 ? (remainingTotal / daysRemaining) : 0;
+ const safeDailyDining = remainingDining > 0 ? (remainingDining / daysRemaining) : 0;
+ const estimatedOutingsLeft = Math.max(1, Math.round(daysRemaining / 3.5));
+ const safePerOuting = remainingDining > 0 ? (remainingDining / estimatedOutingsLeft) : 0;
+
+ let pacingStatus = 'balanced', pacingLabel = '🌿 On Track', pacingColor = '#5a7f65';
+ if(diningLimit > 0){
+  const diningRatio = diningSpent / diningLimit;
+  const projectedRatio = projectedDining / diningLimit;
+  if(diningRatio >= 1.0){
+   pacingStatus = 'exceeded';
+   pacingLabel = '🚨 Dining Limit Reached';
+   pacingColor = '#b84a5a';
+  } else if(projectedRatio > 1.05 || diningRatio > (daysElapsed / totalDays) * 1.25){
+   pacingStatus = 'caution';
+   pacingLabel = '⚠️ Spend Gently (Over Target)';
+   pacingColor = '#b88a4a';
+  } else if(diningRatio < 0.7 && projectedRatio <= 0.9){
+   pacingStatus = 'thriving';
+   pacingLabel = '🌟 Great Pacing (Room for Treats)';
+   pacingColor = '#4a7fb8';
+  } else {
+   pacingStatus = 'balanced';
+   pacingLabel = '🌿 Balanced & On Track';
+   pacingColor = '#5a7f65';
+  }
+ } else if(monthlyLimit > 0){
+  const totalRatio = totalSpent / monthlyLimit;
+  if(totalRatio >= 1.0){
+   pacingStatus = 'exceeded';
+   pacingLabel = '🚨 Monthly Limit Reached';
+   pacingColor = '#b84a5a';
+  } else if(projectedTotal > monthlyLimit * 1.05){
+   pacingStatus = 'caution';
+   pacingLabel = '⚠️ Moderate Spending';
+   pacingColor = '#b88a4a';
+  }
+ }
+
+ return {
+  curMonth, monthExp, monthlyLimit, diningLimit, totalSpent, diningSpent,
+  categoryTotals, memberTotals, projectedTotal, projectedDining,
+  remainingTotal, remainingDining, safeDailyTotal, safeDailyDining,
+  safePerOuting, estimatedOutingsLeft, daysRemaining, daysElapsed, totalDays,
+  pacingStatus, pacingLabel, pacingColor
+ };
+}
+
+function getDiningRecs(safePerOuting, pacingStatus, remainingDining, hasLimit){
+ if(!hasLimit){
+  return [
+   { title: "Cozy Dinner & Conversation", vibe: "Classic Romance", icon: "🍝", cost: "Flexible", desc: "Set your monthly dining target above to get budget-guided outing recommendations!", btn: "Set limits ⚙", act: "budget" },
+   { title: "Sunset Street Food & Boba", vibe: "Casual Treat", icon: "🧋", cost: "~$10 - $20 for two", desc: "Enjoy an evening walk trying local street bites and grabbing bubble tea together.", btn: "Add to daily plans ☼", act: "plan", txt: "Sunset street food & boba walk" },
+   { title: "Sweet Coffee & Bakery Date", vibe: "Morning Catchup", icon: "☕", cost: "~$8 - $15 total", desc: "A warm cup of coffee and a shared croissant to talk about dreams and everyday stories.", btn: "Add to bucket list ✧", act: "bucket", txt: "Cozy morning cafe date & pastries" }
+  ];
+ }
+ if(remainingDining <= 0 || pacingStatus === 'exceeded'){
+  return [
+   { title: "Candlelit Home Bistro", vibe: "Romantic & $0 Extra", icon: "🕯️", cost: "$0 extra (Pantry date)", desc: "Cook fresh pasta together with what is already in your pantry, light a candle, and play vintage jazz.", btn: "Add to daily plans ☼", act: "plan", txt: "Candlelit home bistro dinner date" },
+   { title: "Golden Hour Tea & Cookie Walk", vibe: "Sweet & Free", icon: "🌅", cost: "~$3 - $6 (treat only)", desc: "Fill thermoses with warm tea from home, walk to a quiet viewpoint, and share a sweet bakery cookie.", btn: "Add to daily plans ☼", act: "plan", txt: "Golden hour tea & cookie walk" },
+   { title: "Pantry Bake-Off & Board Games", vibe: "Playful & Cozy", icon: "🍪", cost: "$0 at home", desc: "Bake a batch of warm cookies together and challenge each other to an idea from the Game Ideas jar!", btn: "Add to bucket list ✧", act: "bucket", txt: "Cookie bake-off & board game date" }
+  ];
+ }
+ if(safePerOuting < 18 || pacingStatus === 'caution'){
+  return [
+   { title: "Street Food & Taco Crawl", vibe: "Foodie & Budget-Smart", icon: "🌮", cost: `~$10 - $16 for two`, desc: `With ~$${safePerOuting.toFixed(0)}/outing, explore 2-3 local food stalls, splitting tasty tacos or dumplings.`, btn: "Add to daily plans ☼", act: "plan", txt: "Street food & taco crawl date" },
+   { title: "Afternoon Cafe & Pastry Catchup", vibe: "Warm & Sunlit", icon: "☕", cost: `~$8 - $14 total`, desc: "Two artisanal lattes and a warm pastry to share at a charming corner cafe to reflect on your week.", btn: "Add to daily plans ☼", act: "plan", txt: "Afternoon coffee date & shared pastry" },
+   { title: "Personal Pizza & Gelato Night", vibe: "Half-and-Half Date", icon: "🍕", cost: `~$12 - $16 total`, desc: "Grab pizza dough and toppings from the grocery, bake personal pies together, and enjoy a pint of gelato.", btn: "Add to bucket list ✧", act: "bucket", txt: "Homemade pizza & gelato night" }
+  ];
+ }
+ if(safePerOuting < 45 || pacingStatus === 'balanced'){
+  return [
+   { title: "Rustic Trattoria / Neapolitan Pizza", vibe: "Classic Evening Out", icon: "🍝", cost: `~$25 - $40 for two`, desc: `Comfortably within your ~$${safePerOuting.toFixed(0)}/outing allowance! Share a wood-fired pizza and pasta.`, btn: "Add to daily plans ☼", act: "plan", txt: "Dinner date at cozy Italian trattoria" },
+   { title: "Steaming Ramen & Late Boba Walk", vibe: "Cozy Comfort Food", icon: "🍜", cost: `~$22 - $35 for two`, desc: "Warm noodle bowls with soft eggs, followed by a cool evening walk holding hands with boba tea.", btn: "Add to daily plans ☼", act: "plan", txt: "Ramen bowls & late evening boba walk" },
+   { title: "Weekend Garden Brunch Date", vibe: "Sunny Morning Out", icon: "🥞", cost: `~$26 - $38 for two`, desc: "Fluffy ricotta pancakes and iced drinks on an outdoor terrace for a slow romantic morning.", btn: "Add to bucket list ✧", act: "bucket", txt: "Sunny weekend garden brunch date" }
+  ];
+ }
+ return [
+  { title: "Rooftop Bistro & Sunset Dinner", vibe: "Romantic Treat Night", icon: "🥂", cost: `~$50 - $80 for two`, desc: `Your dining budget has a great cushion (~$${safePerOuting.toFixed(0)}/outing)! Enjoy skyline views and drinks.`, btn: "Add to daily plans ☼", act: "plan", txt: "Rooftop bistro sunset dinner & drinks" },
+  { title: "Sushi Omakase / Chef's Special", vibe: "Special Culinary Date", icon: "🍣", cost: `~$45 - $75 for two`, desc: "Delightful nigiri platters, warm miso soup, and matcha mochi at your favorite Japanese bistro.", btn: "Add to daily plans ☼", act: "plan", txt: "Sushi date night & dessert" },
+  { title: "Tapas Tasting & Churros Flight", vibe: "Fun & Interactive", icon: "🍤", cost: `~$40 - $65 for two`, desc: "Order small savory plates to share together, ending with fresh cinnamon churros and dipping chocolate.", btn: "Add to bucket list ✧", act: "bucket", txt: "Tapas dinner & warm churros date" }
+ ];
+}
+
+function renderExpenses(){
+ const ml = getExpenseML(expenseSelectedMonth);
+ if($('expenseMonthPicker')) $('expenseMonthPicker').value = ml.curMonth;
+ if($('expenseDateInput') && !$('expenseDateInput').value) $('expenseDateInput').value = localDate();
+
+ const [y, m] = ml.curMonth.split('-');
+ const monthDate = new Date(Number(y), Number(m)-1, 1);
+ const monthName = monthDate.toLocaleString([], { month: 'long', year: 'numeric' });
+ if($('expenseMonthTitle')) $('expenseMonthTitle').textContent = monthName.toUpperCase();
+ if($('expenseMonthSpent')) $('expenseMonthSpent').textContent = fmt(ml.totalSpent);
+ if($('expenseMonthSubtext')) $('expenseMonthSubtext').textContent = `${ml.monthExp.length} transaction${ml.monthExp.length===1?'':'s'} logged in ${monthName}`;
+
+ // Home Stats
+ if($('homeExpenseTotal')) $('homeExpenseTotal').textContent = fmt(ml.totalSpent);
+ if($('homeExpenseRemaining')) $('homeExpenseRemaining').textContent = ml.monthlyLimit > 0 ? (ml.remainingTotal >= 0 ? `${fmt0(ml.remainingTotal)} left` : `${fmt0(-ml.remainingTotal)} over`) : 'no limit set';
+
+ // Overall limit
+ const overallPct = ml.monthlyLimit > 0 ? Math.min(100, Math.round((ml.totalSpent / ml.monthlyLimit) * 100)) : 0;
+ if($('budgetOverallText')) $('budgetOverallText').textContent = ml.monthlyLimit > 0 ? fmt(ml.monthlyLimit) : 'No limit set';
+ if($('budgetOverallPercent')) $('budgetOverallPercent').textContent = ml.monthlyLimit > 0 ? `${overallPct}% (${fmt(ml.totalSpent)})` : 'Set a limit';
+ if($('budgetOverallBar')) $('budgetOverallBar').style.width = `${overallPct}%`;
+ if($('expenseRemainingOverall')) {
+  $('expenseRemainingOverall').textContent = ml.monthlyLimit > 0 ? fmt(ml.remainingTotal) : '—';
+  $('expenseRemainingOverall').style.color = ml.remainingTotal < 0 ? '#b84a5a' : '#5a7f65';
+ }
+ if($('expenseDailySafe')) $('expenseDailySafe').textContent = ml.monthlyLimit > 0 ? `${fmt(ml.safeDailyTotal)}/day remaining safe spend` : 'Set a limit to calculate daily pace';
+
+ // Dining limit
+ const diningPct = ml.diningLimit > 0 ? Math.min(100, Math.round((ml.diningSpent / ml.diningLimit) * 100)) : 0;
+ if($('budgetDiningText')) $('budgetDiningText').textContent = ml.diningLimit > 0 ? fmt(ml.diningLimit) : 'No dining limit set';
+ if($('budgetDiningPercent')) $('budgetDiningPercent').textContent = ml.diningLimit > 0 ? `${diningPct}% (${fmt(ml.diningSpent)})` : 'Set a limit';
+ if($('budgetDiningBar')) $('budgetDiningBar').style.width = `${diningPct}%`;
+ if($('expenseRemainingDining')) {
+  $('expenseRemainingDining').textContent = ml.diningLimit > 0 ? fmt(ml.remainingDining) : '—';
+  $('expenseRemainingDining').style.color = ml.remainingDining < 0 ? '#b84a5a' : '#a45f7c';
+ }
+ if($('expenseDiningPerOuting')) $('expenseDiningPerOuting').textContent = ml.diningLimit > 0 ? `~${fmt(ml.safePerOuting)} per outing (~${ml.estimatedOutingsLeft} left)` : 'Set limit to plan dining outings';
+
+ // ML Pacing Badge & Forecast
+ if($('expensePacingBadge')){
+  $('expensePacingBadge').textContent = ml.pacingLabel;
+  $('expensePacingBadge').style.background = ml.pacingColor + '22';
+  $('expensePacingBadge').style.color = ml.pacingColor;
+ }
+ if($('expenseMLForecast')){
+  if(ml.diningLimit > 0){
+   $('expenseMLForecast').innerHTML = `Forecast: At current pace (<strong>${fmt(ml.diningSpent/ml.daysElapsed)}/day</strong>), projected dining spend is <strong>${fmt(ml.projectedDining)}</strong> (${ml.diningLimit > 0 && ml.projectedDining > ml.diningLimit ? 'exceeds limit by ' + fmt(ml.projectedDining - ml.diningLimit) : 'within budget'}). Safe allowance: <strong>${fmt(ml.safePerOuting)}</strong> across ~${ml.estimatedOutingsLeft} remaining dining outings.`;
+  } else if(ml.monthlyLimit > 0){
+   $('expenseMLForecast').innerHTML = `Forecast: At current velocity (<strong>${fmt(ml.totalSpent/ml.daysElapsed)}/day</strong>), projected total spend is <strong>${fmt(ml.projectedTotal)}</strong> of your ${fmt(ml.monthlyLimit)} limit.`;
+  } else {
+   $('expenseMLForecast').textContent = 'Set your monthly dining target to unlock daily velocity forecasting and personalized date pacing.';
+  }
+ }
+
+ // Recommendations Grid
+ const recs = getDiningRecs(ml.safePerOuting, ml.pacingStatus, ml.remainingDining, ml.diningLimit > 0);
+ if($('expenseRecommendationsGrid')){
+  $('expenseRecommendationsGrid').innerHTML = recs.map(r => `
+   <div class="rec-card">
+    <div>
+     <div class="rec-icon">${r.icon}</div>
+     <div class="rec-vibe">${esc(r.vibe)}</div>
+     <strong style="display:block;font-size:14px;color:#5a3f51;margin:3px 0">${esc(r.title)}</strong>
+     <div class="rec-cost">${esc(r.cost)}</div>
+     <p class="muted" style="font-size:12px;margin:6px 0 10px">${esc(r.desc)}</p>
+    </div>
+    <button class="light" style="width:100%;font-size:11px" data-rec-action="${r.act}" data-rec-text="${esc(r.txt||r.title)}">${r.btn}</button>
+   </div>
+  `).join('');
+ }
+
+ // Fair Share Balance
+ if($('expenseBalanceText')){
+  const keys = Object.keys(ml.memberTotals);
+  if(keys.length === 0){
+   $('expenseBalanceText').textContent = 'No expenses logged yet this month. Add your first coffee or date night!';
+  } else {
+   const details = keys.map(k => `<strong>${esc(k)}</strong>: ${fmt(ml.memberTotals[k])}`).join(' · ');
+   const partner = (members||[]).find(m => m.id !== me?.id);
+   const p1Name = me?.name || 'You';
+   const p2Name = partner?.name || 'Partner';
+   const p1Paid = ml.memberTotals[p1Name] || ml.memberTotals['Me'] || 0;
+   const p2Paid = ml.memberTotals[p2Name] || ml.memberTotals['Partner'] || 0;
+   let balanceMsg = '';
+   if(p1Paid > p2Paid + 15){
+    balanceMsg = `💡 ${esc(p2Name)} can treat the next coffee or dessert date! ♡`;
+   } else if(p2Paid > p1Paid + 15){
+    balanceMsg = `💡 ${esc(p1Name)} can treat the next date night! ♡`;
+   } else {
+    balanceMsg = '✨ Beautifully balanced spending between both of you!';
+   }
+   $('expenseBalanceText').innerHTML = `<span>${details}</span><br><span style="font-size:11px;color:#8d6c7f">${balanceMsg}</span>`;
+  }
+ }
+
+ // Category Breakdown List
+ if($('expenseCategoryList')){
+  const cats = Object.keys(catMeta);
+  const activeCats = cats.filter(c => (ml.categoryTotals[c] || 0) > 0);
+  if(activeCats.length === 0){
+   $('expenseCategoryList').innerHTML = '<div class="empty" style="padding:10px">No category expenses yet.</div>';
+  } else {
+   $('expenseCategoryList').innerHTML = activeCats.map(c => {
+    const amt = ml.categoryTotals[c] || 0;
+    const pct = ml.totalSpent > 0 ? Math.round((amt / ml.totalSpent) * 100) : 0;
+    const meta = catMeta[c] || { name: c, icon: '✧', color: '#9c6880' };
+    return `
+     <div style="margin:8px 0">
+      <div style="display:flex;justify-content:space-between;font-size:12px;margin-bottom:3px">
+       <span>${meta.icon} <strong>${meta.name}</strong></span>
+       <span>${fmt(amt)} <small class="muted">(${pct}%)</small></span>
+      </div>
+      <div class="progress-track" style="height:6px"><div class="progress-fill" style="width:${pct}%;background:${meta.color}"></div></div>
+     </div>
+    `;
+   }).join('');
+  }
+ }
+
+ // Filtered Transactions List
+ if($('expenseList')){
+  const filterCat = expenseCategoryFilter || 'all';
+  const filtered = ml.monthExp.filter(x => filterCat === 'all' || x.category === filterCat);
+  if(filtered.length === 0){
+   $('expenseList').innerHTML = '<div class="empty">No transactions found for this selection.</div>';
+  } else {
+   $('expenseList').innerHTML = filtered.map(x => {
+    const meta = catMeta[x.category] || { name: x.category || 'Other', icon: '✧' };
+    return `
+     <div class="expense-item">
+      <div style="flex:1;min-width:0">
+       <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap">
+        <span class="category-pill">${meta.icon} ${meta.name}</span>
+        <strong>${esc(x.text)}</strong>
+       </div>
+       <div class="muted" style="font-size:11px;margin-top:2px">
+        ${esc(x.date || entryDate(x))} · Paid: <strong>${esc(x.paidBy || 'Both')}</strong>
+        ${x.note ? ` · <i style="color:#8a687a">"${esc(x.note)}"</i>` : ''}
+       </div>
+      </div>
+      <div style="text-align:right">
+       <div style="font-size:14px;font-weight:bold;color:#7e4c66">${fmt(x.amount)}</div>
+       <button class="light" data-del="${x.id}" style="padding:2px 8px;font-size:11px;margin-top:2px">×</button>
+      </div>
+     </div>
+    `;
+   }).join('');
+  }
+ }
+}
 function render(){
  $('bucketCount').textContent=items.bucket.length;$('travelCount').textContent=items.travel.length;$('memoryCount').textContent=items.scrapbook.length;$('gameCount').textContent=items.games.length;
  simple('bucket','bucketList','Our dreams are waiting to be written down.',true);simple('travel','travelList','Our map is waiting for its first pin.');simple('games','gamesList','No game ideas saved yet.');simple('questions','questionsList','Your questions will live here.');
  renderSchedule();
+ renderExpenses();
  $('scrapbookList').innerHTML=items.scrapbook.length?items.scrapbook.map(x=>`<div class="card"><div style="font:18px Georgia">${esc(x.text)}</div><div class="muted">${esc(x.author||'')} · ${stamp(x.createdAt)}</div>${x.photo?`<img src="${x.photo}" style="width:100%;max-height:180px;object-fit:cover;border-radius:9px;margin-top:9px">`:''}<p style="font-size:13px;white-space:pre-wrap">${esc(x.note||'')}</p><button class="light" data-del="${x.id}">Remove</button></div>`).join(''):'<div class="empty" style="grid-column:1/-1">Our first memory is waiting ♡</div>';
  $('feelingsList').innerHTML=items.feelings.length?[...items.feelings].reverse().map(x=>`<div class="memory"><div class="muted">${esc(x.who||'')} · ${esc(x.author||'')} · ${stamp(x.createdAt)} ${x.private?'· sensitive':''}</div>${esc(x.text)}</div>`).join(''):'<div class="empty">Share when you are ready.</div>';
  $('drawGallery').innerHTML=items.draw.map(x=>`<div class="card"><img src="${x.image}" style="width:100%;border-radius:9px"><div class="muted">${esc(x.author||'')}</div><button class="light" data-del="${x.id}">Remove</button></div>`).join('');renderChat();
@@ -311,6 +698,13 @@ document.addEventListener('click',async e=>{
  let g=e.target.closest('[data-go]');if(g)go(g.dataset.go);
  let d=e.target.closest('[data-del]');if(d)try{await remove(+d.dataset.del)}catch(err){alert(err.message)}
  let sv=e.target.closest('[data-schedule-view]');if(sv){scheduleView=sv.dataset.scheduleView;document.querySelectorAll('[data-schedule-view]').forEach(b=>b.classList.toggle('active',b===sv));document.querySelectorAll('[data-schedule-view]').forEach(b=>b.classList.toggle('light',b!==sv));renderSchedule()}
+ let rb=e.target.closest('[data-rec-action]');
+ if(rb){
+  const act=rb.dataset.recAction, txt=rb.dataset.recText;
+  if(act==='budget'){$('openBudgetModal')?.click()}
+  else if(act==='plan'){try{await add('schedule',{text:txt,date:localDate(),time:'19:00',who:'Both'});alert('♡ Added to today\'s daily plans! Go to Daily Plans to view or adjust.')}catch(e){alert(e.message)}}
+  else if(act==='bucket'){try{await add('bucket',{text:txt,done:false});alert('✧ Saved to your Bucket List!')}catch(e){alert(e.message)}}
+ }
 });
 document.addEventListener('change',async e=>{
  if(e.target.matches('[data-check]')){let t=e.target.dataset.check,id=+e.target.dataset.id,x=items[t].find(z=>z.id===id);if(x)try{let j=await api('/api/items/'+id,{method:'PATCH',body:JSON.stringify({payload:{done:e.target.checked}})});items[t]=items[t].map(z=>z.id===id?{...z,...j.item}:z);render()}catch(err){alert(err.message)}}
@@ -320,7 +714,14 @@ document.addEventListener('submit',async e=>{
  if(t==='schedule'){payload.time=fd.get('time');payload.date=fd.get('date');payload.who=fd.get('who')}
  if(t==='feelings'){payload.who=fd.get('who');payload.private=fd.has('private')}
  if(t==='scrapbook'){payload.note=fd.get('note')||'';let file=fd.get('photo');if(file?.size){payload.photo=await uploadImageBlob(file,file.name||'scrapbook-photo')}}
- try{await add(t,payload);f.reset();if(t==='schedule')f.elements.date.value=localDate()}catch(err){alert(err.message)}
+ if(t==='expenses'){
+  payload.amount=parseFloat(fd.get('amount'))||0;
+  payload.category=fd.get('category')||'dining';
+  payload.paidBy=fd.get('paidBy')||'Both';
+  payload.date=fd.get('date')||localDate();
+  payload.note=String(fd.get('note')||'').trim();
+ }
+ try{await add(t,payload);f.reset();if(t==='schedule')f.elements.date.value=localDate();if(t==='expenses'&&$('expenseDateInput'))$('expenseDateInput').value=localDate()}catch(err){alert(err.message)}
 });
 $('chatForm').onsubmit=e=>{e.preventDefault();let text=$('chatInput').value.trim();if(!text)return;if(!socket?.connected){alert('Not connected to live chat. Check your connection and try again.');return}socket.emit('chat:send',text,ack=>{if(ack?.error)alert(ack.error);else $('chatInput').value=''})};
 $('logout').onclick=async()=>{try{await api('/api/logout',{method:'POST'})}catch{}if(socket)socket.disconnect();me=null;showAuth('login')};
@@ -328,6 +729,45 @@ $('profileOpen').onclick=()=>{$('profileModal').classList.remove('hidden');$('pr
 $('profileClose').onclick=()=>$('profileModal').classList.add('hidden');
 $('profilePhoto').onchange=()=>{let file=$('profilePhoto').files[0];if(!file)return;let r=new FileReader();r.onload=()=>{$('profilePreview').innerHTML=`<img src="${r.result}" class="profile-img" style="width:68px;height:68px">`};r.readAsDataURL(file)};
 $('profileForm').onsubmit=async e=>{e.preventDefault();let file=$('profilePhoto').files[0];try{const patch={name:$('profileName').value.trim()};if(file)patch.avatar=await uploadImageBlob(file,file.name||'profile-picture');let j=await api('/api/profile',{method:'PATCH',body:JSON.stringify(patch)});me=j.user;members=members.map(m=>m.id===me.id?{...m,...me}:m);paintProfile();$('profileModal').classList.add('hidden')}catch(err){alert(err.message)}};
+$('openBudgetModal').onclick=()=>{
+ $('budgetModal').classList.remove('hidden');
+ $('budgetMonthField').value=expenseSelectedMonth;
+ const cur=(items.budget||[]).find(b=>b.month===expenseSelectedMonth);
+ if(cur){
+  $('budgetOverallField').value=cur.monthlyLimit||'';
+  $('budgetDiningField').value=cur.diningLimit||'';
+ } else {
+  $('budgetOverallField').value='';
+  $('budgetDiningField').value='';
+ }
+};
+$('budgetClose').onclick=()=>$('budgetModal').classList.add('hidden');
+$('budgetForm').onsubmit=async e=>{
+ e.preventDefault();
+ const fd=new FormData($('budgetForm'));
+ const month=fd.get('month')||expenseSelectedMonth;
+ const monthlyLimit=parseFloat(fd.get('monthlyLimit'))||0;
+ const diningLimit=parseFloat(fd.get('diningLimit'))||0;
+ const existing=(items.budget||[]).find(b=>b.month===month);
+ try {
+  if(existing){
+   const j=await api('/api/items/'+existing.id,{method:'PATCH',body:JSON.stringify({payload:{monthlyLimit,diningLimit,month}})});
+   items.budget=items.budget.map(b=>b.id===existing.id?{...b,...j.item}:b);
+  } else {
+   await add('budget',{monthlyLimit,diningLimit,month});
+  }
+  $('budgetModal').classList.add('hidden');
+  render();
+ }catch(err){alert(err.message)}
+};
+$('expenseMonthPicker')?.addEventListener('change',e=>{
+ expenseSelectedMonth=e.target.value||localDate().slice(0,7);
+ render();
+});
+$('expenseFilterCategory')?.addEventListener('change',e=>{
+ expenseCategoryFilter=e.target.value||'all';
+ render();
+});
 function base64UrlToUint8Array(value){
  const padding='='.repeat((4-value.length%4)%4);
  const base64=(value+padding).replace(/-/g,'+').replace(/_/g,'/');
