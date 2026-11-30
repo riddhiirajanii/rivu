@@ -85,7 +85,7 @@
 <div id="authView" class="auth"><div class="eyebrow">A SPACE MADE FOR TWO ♡</div><h1>RiVu <span style="font-size:20px">♡</span></h1><p class="muted">Your little universe, now shared across devices.</p><div class="toolbar"><button id="loginTab" class="light">Sign in</button><button id="registerTab" class="light">Create account</button></div><div id="authStatus" class="status hidden"></div>
 <form id="loginForm"><input class="field" name="username" placeholder="Username" required autocomplete="username"><input class="field" name="password" type="password" placeholder="Password" required autocomplete="current-password"><button>Sign in ♡</button></form>
 <form id="registerForm" class="hidden"><input class="field" name="name" placeholder="Your name (e.g. Kavya)" required><input class="field" name="username" placeholder="Choose username (letters/numbers)" required autocomplete="username"><input class="field" name="password" type="password" minlength="10" placeholder="Password (at least 10 characters)" required autocomplete="new-password"><input class="field" name="inviteCode" placeholder="Private RiVu invite code" required><button>Create my account ♡</button></form><p class="muted">Both of you create separate accounts using the same private invite code from the server setup.</p></div>
-<div id="appView" class="app hidden"><aside class="side"><div class="logo">RiVu ♡</div><div class="tagline">our little universe</div><div class="navlabel">OUR LITTLE WORLD</div><nav id="nav"><button class="active" data-page="home">⌂ Home</button><button data-page="bucket">✧ Bucket list</button><button data-page="schedule">☼ Daily plans</button><button data-page="travel">⌁ Travel</button><button data-page="expenses">💰 Expenses & Dining</button><button data-page="draw">✎ Doodle book</button><button data-page="scrapbook">♡ Scrapbook</button><button data-page="games">♧ Game ideas</button><button data-page="questions">? Question jar</button><button data-page="feelings">☁ Heart dump</button><button data-page="chat">✉ Messages</button></nav><button id="logout" class="light" style="margin-top:22px">Sign out</button></aside><div id="sidebarBackdrop" class="sidebar-backdrop" aria-hidden="true"></div>
+<div id="appView" class="app hidden"><aside class="side"><div class="logo">RiVu ♡</div><div class="tagline">our little universe</div><div class="navlabel">OUR LITTLE WORLD</div><nav id="nav"><button class="active" data-page="home">⌂ Home</button><button data-page="bucket">✧ Bucket list</button><button data-page="schedule">☼ Daily plans</button><button data-page="travel">⌁ Travel</button><button data-page="expenses">₹ Expenses & Dining</button><button data-page="draw">✎ Doodle book</button><button data-page="scrapbook">♡ Scrapbook</button><button data-page="games">♧ Game ideas</button><button data-page="questions">? Question jar</button><button data-page="feelings">☁ Heart dump</button><button data-page="chat">✉ Messages</button></nav><button id="logout" class="light" style="margin-top:22px">Sign out</button></aside><div id="sidebarBackdrop" class="sidebar-backdrop" aria-hidden="true"></div>
 <main><div class="top">
 <button id="mobileMenuToggle" class="mobile-menu-toggle" type="button" aria-label="Open navigation" aria-expanded="false">☰</button>
 <div class="top-welcome"><div class="eyebrow">A SPACE MADE FOR TWO ♡</div><div class="muted" id="welcome"></div></div>
@@ -101,7 +101,7 @@
 <button class="quick-card" data-go="bucket"><span class="quick-icon">♡</span><strong>Bucket list</strong><small>Things we'll do together</small></button>
 <button class="quick-card" data-go="schedule"><span class="quick-icon">☼</span><strong>Daily plans</strong><small>Our everyday moments</small></button>
 <button class="quick-card" data-go="travel"><span class="quick-icon">✈</span><strong>Travel wishlist</strong><small>Places to explore</small></button>
-<button class="quick-card" data-go="expenses"><span class="quick-icon">💰</span><strong>Expense tracker</strong><small>Monthly spend & dining AI</small></button>
+<button class="quick-card" data-go="expenses"><span class="quick-icon">₹</span><strong>Expenses & dining</strong><small>Monthly spend & food guide</small></button>
 <button class="quick-card" data-go="draw"><span class="quick-icon">✎</span><strong>Doodle book</strong><small>Draw something cute</small></button>
 <button class="quick-card" data-go="scrapbook"><span class="quick-icon">▧</span><strong>Scrapbook</strong><small>Save our memories</small></button>
 <button class="quick-card" data-go="games"><span class="quick-icon">♧</span><strong>Game ideas</strong><small>Things to play together</small></button>
@@ -109,10 +109,10 @@
 <button class="quick-card" data-go="feelings"><span class="quick-icon">☁</span><strong>Heart dump</strong><small>A safe place to share</small></button>
 <button class="quick-card" data-go="chat"><span class="quick-icon">✉</span><strong>Messages</strong><small>Talk to each other</small></button>
 </div></div>
-<div class="grid"><div class="card"><div class="muted">OUR ADVENTURES ✧</div><div class="stat" id="bucketCount">0</div><div class="muted">dreams waiting to happen</div></div><div class="card"><div class="muted">PLACES TO GO ⌁</div><div class="stat" id="travelCount">0</div><div class="muted">places on our map</div></div><div class="card"><div class="muted">LITTLE MEMORIES ♡</div><div class="stat" id="memoryCount">0</div><div class="muted">moments saved</div></div><div class="card"><div class="muted">THINGS TO TRY ♧</div><div class="stat" id="gameCount">0</div><div class="muted">ideas for later</div></div><div class="card"><div class="muted">THIS MONTH'S SPEND 💰</div><div class="stat" id="homeExpenseTotal">$0.00</div><div class="muted" id="homeExpenseRemaining">no budget set</div></div><div class="card"><h3>☀ Today's little plan</h3><div id="homeSchedule" class="muted"></div><button class="light" data-go="schedule">See timetable →</button></div><div class="card"><h3>💌 A little check-in</h3><p class="muted">Have you told each other how you're feeling today?</p><button class="light" data-go="feelings">Open heart dump →</button></div><div class="card wide" style="background:#fbf4f8"><div style="font:20px Georgia;color:#9b6c84">“Even ordinary days become special when they're shared.”</div></div></div></section>
+<div class="grid"><div class="card"><div class="muted">OUR ADVENTURES ✧</div><div class="stat" id="bucketCount">0</div><div class="muted">dreams waiting to happen</div></div><div class="card"><div class="muted">PLACES TO GO ⌁</div><div class="stat" id="travelCount">0</div><div class="muted">places on our map</div></div><div class="card"><div class="muted">LITTLE MEMORIES ♡</div><div class="stat" id="memoryCount">0</div><div class="muted">moments saved</div></div><div class="card"><div class="muted">THINGS TO TRY ♧</div><div class="stat" id="gameCount">0</div><div class="muted">ideas for later</div></div><div class="card"><div class="muted">THIS MONTH'S SPEND ✧</div><div class="stat" id="homeExpenseTotal">₹0</div><div class="muted" id="homeExpenseRemaining">no limit set</div></div><div class="card"><h3>☀ Today's little plan</h3><div id="homeSchedule" class="muted"></div><button class="light" data-go="schedule">See timetable →</button></div><div class="card"><h3>✉ A little check-in</h3><p class="muted">Have you told each other how you're feeling today?</p><button class="light" data-go="feelings">Open heart dump →</button></div><div class="card wide" style="background:#fbf4f8"><div style="font:20px Georgia;color:#9b6c84">“Even ordinary days become special when they're shared.”</div></div></div></section>
 <section class="section" id="bucket"><div class="eyebrow">THINGS WE'LL DO SOMEDAY</div><h1>Our bucket list ✧</h1><div class="card"><form class="entry" data-kind="bucket"><input class="field" name="text" placeholder="Watch the sunrise together..." required><button>Add +</button></form><div id="bucketList"></div></div></section>
 <section class="section" id="schedule"><div class="eyebrow">OUR DAYS, SIDE BY SIDE</div><h1>Daily plans ☼</h1><div class="card"><h3>Plan a day together</h3><form class="entry" data-kind="schedule"><input class="field" name="date" type="date" required><input class="field" name="time" type="time" required style="max-width:110px"><input class="field" name="text" placeholder="What are we doing?" required><select class="field" name="who" style="max-width:95px"><option>Both</option><option>Me</option><option>Kavya</option></select><button>Add</button></form><div class="schedule-tabs"><button class="active" data-schedule-view="today">Today</button><button class="light" data-schedule-view="upcoming">Upcoming</button><button class="light" data-schedule-view="all">All plans</button></div><div id="scheduleHeading" class="muted"></div><div id="scheduleList"></div></div></section>
-<section class="section" id="travel"><div class="eyebrow">SOMEDAY, SOMEWHERE, US</div><h1>Places to go ⌁</h1><div class="card" style="background:linear-gradient(130deg,#f3e9f7,#fff0ec)">The world is big. Let's see it together. 🌷<form class="entry" data-kind="travel"><input class="field" name="text" placeholder="A place we want to visit..." required><button>Pin it ♡</button></form><div id="travelList"></div></div></section>
+<section class="section" id="travel"><div class="eyebrow">SOMEDAY, SOMEWHERE, US</div><h1>Places to go ⌁</h1><div class="card" style="background:linear-gradient(130deg,#f3e9f7,#fff0ec)">The world is big. Let's see it together. ♡<form class="entry" data-kind="travel"><input class="field" name="text" placeholder="A place we want to visit..." required><button>Pin it ♡</button></form><div id="travelList"></div></div></section>
 <section class="section" id="draw"><div class="eyebrow">MESSY ART, HAPPY HEARTS</div><h1>Our doodle book ✎</h1><div class="card"><div class="toolbar"><input id="ink" type="color" value="#b87996"><input id="brush" type="range" min="1" max="18" value="4"><button class="light" id="eraser">Eraser</button><button class="light" id="clearDraw">Clear</button><button id="saveDraw">Save doodle ♡</button></div><canvas id="canvas"></canvas><div id="drawGallery" class="grid"></div></div></section>
 <section class="section" id="scrapbook"><div class="eyebrow">OUR LITTLE TIME CAPSULE</div><h1>The scrapbook ♡</h1><div class="card"><form data-kind="scrapbook"><input class="field" name="text" placeholder="Memory title..." required><textarea class="field" name="note" placeholder="What happened?"></textarea><input class="field" type="file" name="photo" accept="image/*"><button>Save memory ♡</button></form><div id="scrapbookList" class="grid"></div></div></section>
 <section class="section" id="games"><div class="eyebrow">LET'S TRY SOMETHING FUN</div><h1>Game ideas ♧</h1><div class="card"><form class="entry" data-kind="games"><input class="field" name="text" placeholder="Instagram game idea..." required><button>Save +</button></form><div id="gamesList"></div></div></section>
@@ -120,35 +120,35 @@
 <section class="section" id="feelings"><div class="eyebrow">NO JUDGEMENT, JUST US</div><h1>Heart dump ☁</h1><div class="card"><div class="question">“You don't have to be okay all the time.”</div><form data-kind="feelings"><select class="field" name="who"><option>Me</option><option>Kavya</option></select><textarea class="field" name="text" placeholder="Let it all out..." required></textarea><label class="muted"><input type="checkbox" name="private"> Sensitive entry</label><br><button style="margin-top:10px">Share feelings ♡</button></form><div id="feelingsList"></div></div></section>
 <section class="section" id="chat"><div class="eyebrow">A LITTLE MESSAGE FROM ME TO YOU</div><h1>Our messages ✉</h1><div class="card"><div id="connection" class="muted">Connecting to live chat…</div><button id="notifyEnable" class="light" style="margin:8px 0">Enable message notifications</button><div id="memberStatus" class="muted" style="margin:7px 0 12px"></div><div class="chatbox" id="chatList"></div><form id="chatForm" class="entry"><input class="field" id="chatInput" placeholder="Write a little message..." required><button>Send ♡</button></form></div></section>
 <section class="section" id="expenses">
-<div class="eyebrow">SMART SPENDING FOR TWO ♡</div><h1>Our expenses & dining 💰</h1>
+<div class="eyebrow">SMART SPENDING FOR TWO ♡</div><h1>Our expenses & dining ✧</h1>
 <div class="card wide" style="background:linear-gradient(130deg,#fff,#fdf4f8)">
 <div style="display:flex;justify-content:space-between;align-items:flex-start;flex-wrap:wrap;gap:12px">
-<div><div class="eyebrow" id="expenseMonthTitle">CURRENT MONTH</div><div style="font:28px Georgia;color:#7d4a65;margin:4px 0" id="expenseMonthSpent">$0.00</div><div class="muted" id="expenseMonthSubtext">Spent so far this month</div></div>
-<div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap"><input type="month" id="expenseMonthPicker" class="field" style="width:auto;margin:0;padding:7px 10px"><button id="openBudgetModal" class="light" type="button">Set monthly limits ⚙</button></div>
+<div><div class="eyebrow" id="expenseMonthTitle">CURRENT MONTH</div><div style="font:28px Georgia;color:#7d4a65;margin:4px 0" id="expenseMonthSpent">₹0.00</div><div class="muted" id="expenseMonthSubtext">Spent so far this month</div></div>
+<div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap"><input type="month" id="expenseMonthPicker" class="field" style="width:auto;margin:0;padding:7px 10px"><button id="openBudgetModal" class="light" type="button">Set limits ✧</button></div>
 </div>
 <div style="margin:16px 0 10px">
-<div style="display:flex;justify-content:space-between;font-size:12px;margin-bottom:5px"><strong>Overall monthly limit: <span id="budgetOverallText">$0</span></strong><span id="budgetOverallPercent" class="muted">0%</span></div>
+<div style="display:flex;justify-content:space-between;font-size:12px;margin-bottom:5px"><strong>Overall monthly limit: <span id="budgetOverallText">₹0</span></strong><span id="budgetOverallPercent" class="muted">0%</span></div>
 <div class="progress-track"><div id="budgetOverallBar" class="progress-fill" style="width:0%"></div></div>
 </div>
 <div style="margin:12px 0 6px">
-<div style="display:flex;justify-content:space-between;font-size:12px;margin-bottom:5px"><strong>🍽️ Eating out / Dining budget: <span id="budgetDiningText">$0</span></strong><span id="budgetDiningPercent" class="muted">0%</span></div>
+<div style="display:flex;justify-content:space-between;font-size:12px;margin-bottom:5px"><strong>✧ Dining & food budget: <span id="budgetDiningText">₹0</span></strong><span id="budgetDiningPercent" class="muted">0%</span></div>
 <div class="progress-track"><div id="budgetDiningBar" class="progress-fill" style="width:0%;background:linear-gradient(90deg,#e8a3b8,#b87996)"></div></div>
 </div>
 <div class="grid" style="margin-top:14px">
-<div class="stat-card"><div class="muted">REMAINING FOR MONTH</div><div style="font:22px Georgia;color:#5a7f65" id="expenseRemainingOverall">$0.00</div><small class="muted" id="expenseDailySafe">$0/day safe spend</small></div>
-<div class="stat-card"><div class="muted">DINING BUDGET LEFT</div><div style="font:22px Georgia;color:#a45f7c" id="expenseRemainingDining">$0.00</div><small class="muted" id="expenseDiningPerOuting">for outings & eating out</small></div>
+<div class="stat-card"><div class="muted">REMAINING FOR MONTH</div><div style="font:22px Georgia;color:#5a7f65" id="expenseRemainingOverall">₹0.00</div><small class="muted" id="expenseDailySafe">₹0/day safe spend</small></div>
+<div class="stat-card"><div class="muted">DINING BUDGET LEFT</div><div style="font:22px Georgia;color:#a45f7c" id="expenseRemainingDining">₹0.00</div><small class="muted" id="expenseDiningPerOuting">for outings & food</small></div>
 </div>
 </div>
 
 <div class="card wide" style="background:linear-gradient(135deg,#fcf7fa,#fdf3f0);border:1px solid #ebd3de">
 <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:10px">
-<div><span class="pill" style="background:#fff">🤖 SMART DINING & OUTING ADVISOR</span><h3 style="margin:6px 0 2px;color:#704b61">Personalized Date & Food Recommendations</h3></div>
+<div><span class="pill" style="background:#fff">✧ DINING & OUTINGS ADVISOR</span><h3 style="margin:6px 0 2px;color:#704b61">Personalized dates & dining guide</h3></div>
 <span id="expensePacingBadge" class="pacing-badge">Calculating pacing...</span>
 </div>
 <p class="muted" id="expenseMLForecast" style="margin:4px 0 14px">Our ML recommendation system analyzes your monthly burn rate and remaining dining limit to guide your next dates.</p>
 <div id="expenseRecommendationsGrid" class="grid" style="grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:10px"></div>
 <div id="expenseBalanceInsight" style="margin-top:14px;padding:10px 14px;background:#ffffffa8;border-radius:12px;font-size:12px;display:flex;align-items:center;gap:10px">
-<span style="font-size:20px">⚖️</span><div id="expenseBalanceText" class="muted">Log your first transactions to see your fair share & spending balance!</div>
+<span style="font-size:16px;color:#a45f7c">✧</span><div id="expenseBalanceText" class="muted">Log your first transactions to see your fair share & spending balance!</div>
 </div>
 </div>
 
@@ -156,15 +156,15 @@
 <h3>Log an expense ♡</h3>
 <form class="entry" data-kind="expenses" id="expenseForm" style="display:flex;flex-wrap:wrap;gap:8px">
 <input class="field" name="text" placeholder="Description (e.g. Pasta Bar dinner, Groceries)" required style="flex:2 1 200px">
-<input class="field" name="amount" type="number" step="0.01" min="0.01" placeholder="Amount (e.g. 35.50)" required style="flex:1 1 110px">
+<input class="field" name="amount" type="number" step="1" min="1" placeholder="Amount in ₹ (e.g. 450)" required style="flex:1 1 110px">
 <select class="field" name="category" style="flex:1 1 140px" required>
-<option value="dining">🍽️ Dining & Cafes</option>
-<option value="groceries">🛒 Groceries & Snacks</option>
-<option value="date">🎬 Dates & Fun</option>
-<option value="travel">✈️ Travel & Rides</option>
-<option value="shopping">🎁 Shopping & Gifts</option>
-<option value="bills">🏡 Bills & Home</option>
-<option value="other">✧ Other</option>
+<option value="dining">✧ Dining & cafes</option>
+<option value="groceries">⌂ Groceries & kitchen</option>
+<option value="date">♡ Dates & fun</option>
+<option value="travel">⌁ Travel & rides</option>
+<option value="shopping">♧ Shopping & gifts</option>
+<option value="bills">☼ Bills & home</option>
+<option value="other">· Other</option>
 </select>
 <select class="field" name="paidBy" id="expensePaidBySelect" style="flex:1 1 120px">
 <option value="Both">Paid: Split (50/50)</option>
@@ -187,13 +187,13 @@
 <h3 style="margin:0">Transactions</h3>
 <select id="expenseFilterCategory" class="field" style="width:auto;margin:0;padding:4px 8px;font-size:11px">
 <option value="all">All categories</option>
-<option value="dining">🍽️ Dining & Cafes</option>
-<option value="groceries">🛒 Groceries & Snacks</option>
-<option value="date">🎬 Dates & Fun</option>
-<option value="travel">✈️ Travel & Rides</option>
-<option value="shopping">🎁 Shopping & Gifts</option>
-<option value="bills">🏡 Bills & Home</option>
-<option value="other">✧ Other</option>
+<option value="dining">✧ Dining & cafes</option>
+<option value="groceries">⌂ Groceries & kitchen</option>
+<option value="date">♡ Dates & fun</option>
+<option value="travel">⌁ Travel & rides</option>
+<option value="shopping">♧ Shopping & gifts</option>
+<option value="bills">☼ Bills & home</option>
+<option value="other">· Other</option>
 </select>
 </div>
 <div id="expenseList" style="max-height:420px;overflow-y:auto"></div>
@@ -202,7 +202,7 @@
 </section>
 <div class="foot">made with love, for RiVu ♡</div></main></div>
 <div id="profileModal" class="modal hidden"><div class="modal-card"><div style="display:flex;justify-content:space-between;align-items:center"><h2>Your profile ♡</h2><button id="profileClose" class="light">Close</button></div><form id="profileForm"><label class="muted">Display name</label><input class="field" name="name" id="profileName" maxlength="50" required><label class="muted">Profile picture</label><input class="field" type="file" id="profilePhoto" accept="image/png,image/jpeg,image/webp,image/gif"><div id="profilePreview" style="margin:10px 0"></div><button>Save profile</button></form><p class="muted">Your profile is visible to the other person in your RiVu space.</p></div></div>
-<div id="budgetModal" class="modal hidden"><div class="modal-card"><div style="display:flex;justify-content:space-between;align-items:center"><h2>Monthly Spending Limits ♡</h2><button id="budgetClose" class="light" type="button">Close</button></div><p class="muted" style="margin:8px 0 16px">Set your total monthly limit and dining target so RiVu's recommendation engine can guide your daily allowances and recommend dining outings.</p><form id="budgetForm"><label class="muted">Month</label><input class="field" type="month" name="month" id="budgetMonthField" required><label class="muted">Total Monthly Spending Limit ($)</label><input class="field" type="number" step="1" min="1" name="monthlyLimit" id="budgetOverallField" placeholder="e.g. 500" required><label class="muted">Dining / Eating Out Limit ($)</label><input class="field" type="number" step="1" min="1" name="diningLimit" id="budgetDiningField" placeholder="e.g. 200" required><p class="muted" style="font-size:11px">💡 RiVu's recommendation engine uses your dining limit to guide how many times and where you can eat out each week.</p><button style="margin-top:12px;width:100%">Save limits ♡</button></form></div></div>
+<div id="budgetModal" class="modal hidden"><div class="modal-card"><div style="display:flex;justify-content:space-between;align-items:center"><h2>Monthly Spending Limits ♡</h2><button id="budgetClose" class="light" type="button">Close</button></div><p class="muted" style="margin:8px 0 16px">Set your total monthly limit and dining target so RiVu's recommendation engine can guide your daily allowances and recommend dining outings.</p><form id="budgetForm"><label class="muted">Month</label><input class="field" type="month" name="month" id="budgetMonthField" required><label class="muted">Total Monthly Spending Limit (₹)</label><input class="field" type="number" step="100" min="100" name="monthlyLimit" id="budgetOverallField" placeholder="e.g. 25000" required><label class="muted">Dining / Eating Out Limit (₹)</label><input class="field" type="number" step="100" min="100" name="diningLimit" id="budgetDiningField" placeholder="e.g. 8000" required><p class="muted" style="font-size:11px">✧ RiVu's recommendation engine uses your dining limit to guide how many times and where you can eat out each week.</p><button style="margin-top:12px;width:100%">Save limits ♡</button></form></div></div>
 
 <script>
 /* RiVu Vercel transport: authenticated HTTP polling replaces a long-lived Socket.IO server. */
@@ -379,16 +379,16 @@ function renderSchedule(){
  $('homeSchedule').innerHTML=todays.length?todays.map(x=>`<div style="padding:4px 0">${esc(x.time||'')} · ${esc(x.text)} <span class="muted">(${esc(x.who||'Both')})</span></div>`).join(''):'Nothing planned for today. Add something sweet ♡';
 }
 const catMeta = {
- dining: { name: 'Dining & Cafes', icon: '🍽️', color: '#b87996' },
- groceries: { name: 'Groceries & Snacks', icon: '🛒', color: '#7ab58d' },
- date: { name: 'Dates & Fun', icon: '🎬', color: '#e07a9b' },
- travel: { name: 'Travel & Rides', icon: '✈️', color: '#5f9eb8' },
- shopping: { name: 'Shopping & Gifts', icon: '🎁', color: '#a672bb' },
- bills: { name: 'Bills & Home', icon: '🏡', color: '#8d7890' },
- other: { name: 'Other', icon: '✧', color: '#a58d9a' }
+ dining: { name: 'Dining & cafes', icon: '✧', color: '#b87996' },
+ groceries: { name: 'Groceries & kitchen', icon: '⌂', color: '#7ab58d' },
+ date: { name: 'Dates & outings', icon: '♡', color: '#e07a9b' },
+ travel: { name: 'Travel & rides', icon: '⌁', color: '#5f9eb8' },
+ shopping: { name: 'Shopping & gifts', icon: '♧', color: '#a672bb' },
+ bills: { name: 'Bills & home', icon: '☼', color: '#8d7890' },
+ other: { name: 'Other', icon: '·', color: '#a58d9a' }
 };
-const fmt = n => '$' + Number(n||0).toLocaleString(undefined,{minimumFractionDigits:2,maximumFractionDigits:2});
-const fmt0 = n => '$' + Math.round(Number(n||0)).toLocaleString();
+const fmt = n => '₹' + Number(n||0).toLocaleString('en-IN',{minimumFractionDigits:2,maximumFractionDigits:2});
+const fmt0 = n => '₹' + Math.round(Number(n||0)).toLocaleString('en-IN');
 
 function getExpenseML(selectedMonth){
  const curMonth = selectedMonth || expenseSelectedMonth || localDate().slice(0,7);
@@ -431,36 +431,36 @@ function getExpenseML(selectedMonth){
  const estimatedOutingsLeft = Math.max(1, Math.round(daysRemaining / 3.5));
  const safePerOuting = remainingDining > 0 ? (remainingDining / estimatedOutingsLeft) : 0;
 
- let pacingStatus = 'balanced', pacingLabel = '🌿 On Track', pacingColor = '#5a7f65';
+ let pacingStatus = 'balanced', pacingLabel = '✧ On Track', pacingColor = '#5a7f65';
  if(diningLimit > 0){
   const diningRatio = diningSpent / diningLimit;
   const projectedRatio = projectedDining / diningLimit;
   if(diningRatio >= 1.0){
    pacingStatus = 'exceeded';
-   pacingLabel = '🚨 Dining Limit Reached';
+   pacingLabel = '· Dining Limit Reached';
    pacingColor = '#b84a5a';
   } else if(projectedRatio > 1.05 || diningRatio > (daysElapsed / totalDays) * 1.25){
    pacingStatus = 'caution';
-   pacingLabel = '⚠️ Spend Gently (Over Target)';
+   pacingLabel = '· Spend Gently (Near Target)';
    pacingColor = '#b88a4a';
   } else if(diningRatio < 0.7 && projectedRatio <= 0.9){
    pacingStatus = 'thriving';
-   pacingLabel = '🌟 Great Pacing (Room for Treats)';
+   pacingLabel = '✧ Great Pacing (Room for Treats)';
    pacingColor = '#4a7fb8';
   } else {
    pacingStatus = 'balanced';
-   pacingLabel = '🌿 Balanced & On Track';
+   pacingLabel = '✧ Balanced & On Track';
    pacingColor = '#5a7f65';
   }
  } else if(monthlyLimit > 0){
   const totalRatio = totalSpent / monthlyLimit;
   if(totalRatio >= 1.0){
    pacingStatus = 'exceeded';
-   pacingLabel = '🚨 Monthly Limit Reached';
+   pacingLabel = '· Monthly Limit Reached';
    pacingColor = '#b84a5a';
   } else if(projectedTotal > monthlyLimit * 1.05){
    pacingStatus = 'caution';
-   pacingLabel = '⚠️ Moderate Spending';
+   pacingLabel = '· Moderate Spending';
    pacingColor = '#b88a4a';
   }
  }
@@ -477,36 +477,36 @@ function getExpenseML(selectedMonth){
 function getDiningRecs(safePerOuting, pacingStatus, remainingDining, hasLimit){
  if(!hasLimit){
   return [
-   { title: "Cozy Dinner & Conversation", vibe: "Classic Romance", icon: "🍝", cost: "Flexible", desc: "Set your monthly dining target above to get budget-guided outing recommendations!", btn: "Set limits ⚙", act: "budget" },
-   { title: "Sunset Street Food & Boba", vibe: "Casual Treat", icon: "🧋", cost: "~$10 - $20 for two", desc: "Enjoy an evening walk trying local street bites and grabbing bubble tea together.", btn: "Add to daily plans ☼", act: "plan", txt: "Sunset street food & boba walk" },
-   { title: "Sweet Coffee & Bakery Date", vibe: "Morning Catchup", icon: "☕", cost: "~$8 - $15 total", desc: "A warm cup of coffee and a shared croissant to talk about dreams and everyday stories.", btn: "Add to bucket list ✧", act: "bucket", txt: "Cozy morning cafe date & pastries" }
+   { title: "Cozy Dinner & Conversation", vibe: "Classic Romance", icon: "✧", cost: "Flexible", desc: "Set your monthly dining target above to get budget-guided outing recommendations!", btn: "Set limits ✧", act: "budget" },
+   { title: "Sunset Street Food & Chai Walk", vibe: "Casual Treat", icon: "☼", cost: "~₹250 - ₹500 for two", desc: "Enjoy an evening walk trying favorite street bites and grabbing hot chai together.", btn: "Add to daily plans ☼", act: "plan", txt: "Sunset street food & chai walk" },
+   { title: "Sweet Coffee & Bakery Date", vibe: "Morning Catchup", icon: "♡", cost: "~₹200 - ₹350 total", desc: "A warm cup of coffee and a shared croissant to talk about dreams and everyday stories.", btn: "Add to bucket list ✧", act: "bucket", txt: "Cozy morning cafe date & pastries" }
   ];
  }
  if(remainingDining <= 0 || pacingStatus === 'exceeded'){
   return [
-   { title: "Candlelit Home Bistro", vibe: "Romantic & $0 Extra", icon: "🕯️", cost: "$0 extra (Pantry date)", desc: "Cook fresh pasta together with what is already in your pantry, light a candle, and play vintage jazz.", btn: "Add to daily plans ☼", act: "plan", txt: "Candlelit home bistro dinner date" },
-   { title: "Golden Hour Tea & Cookie Walk", vibe: "Sweet & Free", icon: "🌅", cost: "~$3 - $6 (treat only)", desc: "Fill thermoses with warm tea from home, walk to a quiet viewpoint, and share a sweet bakery cookie.", btn: "Add to daily plans ☼", act: "plan", txt: "Golden hour tea & cookie walk" },
-   { title: "Pantry Bake-Off & Board Games", vibe: "Playful & Cozy", icon: "🍪", cost: "$0 at home", desc: "Bake a batch of warm cookies together and challenge each other to an idea from the Game Ideas jar!", btn: "Add to bucket list ✧", act: "bucket", txt: "Cookie bake-off & board game date" }
+   { title: "Candlelit Home Bistro", vibe: "Romantic & ₹0 Extra", icon: "♡", cost: "₹0 extra (kitchen date)", desc: "Cook fresh pasta together with what is already in your kitchen, light a candle, and play vintage jazz.", btn: "Add to daily plans ☼", act: "plan", txt: "Candlelit home bistro dinner date" },
+   { title: "Golden Hour Tea & Cookie Walk", vibe: "Sweet & Free", icon: "☼", cost: "~₹100 - ₹200 (sweet treat)", desc: "Fill thermoses with warm tea from home, walk to a quiet viewpoint, and share a sweet bakery treat.", btn: "Add to daily plans ☼", act: "plan", txt: "Golden hour tea & cookie walk" },
+   { title: "Pantry Bake-Off & Board Games", vibe: "Playful & Cozy", icon: "♧", cost: "₹0 (at home)", desc: "Bake a batch of warm cookies together and challenge each other to an idea from the Game Ideas jar!", btn: "Add to bucket list ✧", act: "bucket", txt: "Cookie bake-off & board game date" }
   ];
  }
- if(safePerOuting < 18 || pacingStatus === 'caution'){
+ if(safePerOuting < 600 || pacingStatus === 'caution'){
   return [
-   { title: "Street Food & Taco Crawl", vibe: "Foodie & Budget-Smart", icon: "🌮", cost: `~$10 - $16 for two`, desc: `With ~$${safePerOuting.toFixed(0)}/outing, explore 2-3 local food stalls, splitting tasty tacos or dumplings.`, btn: "Add to daily plans ☼", act: "plan", txt: "Street food & taco crawl date" },
-   { title: "Afternoon Cafe & Pastry Catchup", vibe: "Warm & Sunlit", icon: "☕", cost: `~$8 - $14 total`, desc: "Two artisanal lattes and a warm pastry to share at a charming corner cafe to reflect on your week.", btn: "Add to daily plans ☼", act: "plan", txt: "Afternoon coffee date & shared pastry" },
-   { title: "Personal Pizza & Gelato Night", vibe: "Half-and-Half Date", icon: "🍕", cost: `~$12 - $16 total`, desc: "Grab pizza dough and toppings from the grocery, bake personal pies together, and enjoy a pint of gelato.", btn: "Add to bucket list ✧", act: "bucket", txt: "Homemade pizza & gelato night" }
+   { title: "Street Food & Chaat Crawl", vibe: "Foodie & Budget-Smart", icon: "✧", cost: `~₹250 - ₹500 for two`, desc: `With ~${fmt0(safePerOuting)}/outing, explore local street stalls, sharing pav bhaji, momos, or dosa.`, btn: "Add to daily plans ☼", act: "plan", txt: "Street food & chaat crawl date" },
+   { title: "Afternoon Chai & Bakery Catchup", vibe: "Warm & Sunlit", icon: "☼", cost: `~₹200 - ₹400 total`, desc: "Two artisanal teas or coffees and a warm pastry to share at a charming neighborhood cafe.", btn: "Add to daily plans ☼", act: "plan", txt: "Afternoon coffee date & shared pastry" },
+   { title: "Homemade Pizza & Kulfi Night", vibe: "Half-and-Half Date", icon: "♡", cost: `~₹300 - ₹500 total`, desc: "Grab fresh ingredients from the grocery, bake personal pies together, and enjoy your favorite dessert.", btn: "Add to bucket list ✧", act: "bucket", txt: "Homemade pizza & dessert night" }
   ];
  }
- if(safePerOuting < 45 || pacingStatus === 'balanced'){
+ if(safePerOuting < 1800 || pacingStatus === 'balanced'){
   return [
-   { title: "Rustic Trattoria / Neapolitan Pizza", vibe: "Classic Evening Out", icon: "🍝", cost: `~$25 - $40 for two`, desc: `Comfortably within your ~$${safePerOuting.toFixed(0)}/outing allowance! Share a wood-fired pizza and pasta.`, btn: "Add to daily plans ☼", act: "plan", txt: "Dinner date at cozy Italian trattoria" },
-   { title: "Steaming Ramen & Late Boba Walk", vibe: "Cozy Comfort Food", icon: "🍜", cost: `~$22 - $35 for two`, desc: "Warm noodle bowls with soft eggs, followed by a cool evening walk holding hands with boba tea.", btn: "Add to daily plans ☼", act: "plan", txt: "Ramen bowls & late evening boba walk" },
-   { title: "Weekend Garden Brunch Date", vibe: "Sunny Morning Out", icon: "🥞", cost: `~$26 - $38 for two`, desc: "Fluffy ricotta pancakes and iced drinks on an outdoor terrace for a slow romantic morning.", btn: "Add to bucket list ✧", act: "bucket", txt: "Sunny weekend garden brunch date" }
+   { title: "Rustic Cafe / Artisanal Pizza", vibe: "Classic Evening Out", icon: "✧", cost: `~₹800 - ₹1,500 for two`, desc: `Comfortably within your ~${fmt0(safePerOuting)}/outing allowance! Share a wood-fired pizza and pasta.`, btn: "Add to daily plans ☼", act: "plan", txt: "Dinner date at cozy Italian cafe" },
+   { title: "Steaming Ramen Bowls & Boba", vibe: "Cozy Comfort Food", icon: "♡", cost: `~₹900 - ₹1,600 for two`, desc: "Warm comforting noodle bowls, followed by a cool evening walk holding hands with bubble tea.", btn: "Add to daily plans ☼", act: "plan", txt: "Ramen bowls & late evening boba walk" },
+   { title: "Weekend Terrace Brunch Date", vibe: "Sunny Morning Out", icon: "☼", cost: `~₹800 - ₹1,400 for two`, desc: "Fresh waffles, sandwiches, and iced drinks on an open terrace for a slow romantic morning.", btn: "Add to bucket list ✧", act: "bucket", txt: "Sunny weekend terrace brunch date" }
   ];
  }
  return [
-  { title: "Rooftop Bistro & Sunset Dinner", vibe: "Romantic Treat Night", icon: "🥂", cost: `~$50 - $80 for two`, desc: `Your dining budget has a great cushion (~$${safePerOuting.toFixed(0)}/outing)! Enjoy skyline views and drinks.`, btn: "Add to daily plans ☼", act: "plan", txt: "Rooftop bistro sunset dinner & drinks" },
-  { title: "Sushi Omakase / Chef's Special", vibe: "Special Culinary Date", icon: "🍣", cost: `~$45 - $75 for two`, desc: "Delightful nigiri platters, warm miso soup, and matcha mochi at your favorite Japanese bistro.", btn: "Add to daily plans ☼", act: "plan", txt: "Sushi date night & dessert" },
-  { title: "Tapas Tasting & Churros Flight", vibe: "Fun & Interactive", icon: "🍤", cost: `~$40 - $65 for two`, desc: "Order small savory plates to share together, ending with fresh cinnamon churros and dipping chocolate.", btn: "Add to bucket list ✧", act: "bucket", txt: "Tapas dinner & warm churros date" }
+  { title: "Rooftop Bistro & Sunset Dinner", vibe: "Romantic Treat Night", icon: "✧", cost: `~₹2,000 - ₹4,000 for two`, desc: `Your dining budget has a great cushion (~${fmt0(safePerOuting)}/outing)! Enjoy skyline views and dinner.`, btn: "Add to daily plans ☼", act: "plan", txt: "Rooftop bistro sunset dinner & drinks" },
+  { title: "Chef's Special Culinary Date", vibe: "Special Culinary Date", icon: "♡", cost: `~₹1,800 - ₹3,500 for two`, desc: "A special multi-course dinner with appetizers and artisanal dessert at your favorite dining spot.", btn: "Add to daily plans ☼", act: "plan", txt: "Chef special date night & dessert" },
+  { title: "Dessert Tasting & Platter Flight", vibe: "Fun & Interactive", icon: "♧", cost: `~₹1,500 - ₹2,500 for two`, desc: "Order small savory platters to share together, ending with warm chocolate fondue or churros.", btn: "Add to bucket list ✧", act: "bucket", txt: "Dessert tasting & savory platters date" }
  ];
 }
 
@@ -594,12 +594,12 @@ function renderExpenses(){
    const p1Paid = ml.memberTotals[p1Name] || ml.memberTotals['Me'] || 0;
    const p2Paid = ml.memberTotals[p2Name] || ml.memberTotals['Partner'] || 0;
    let balanceMsg = '';
-   if(p1Paid > p2Paid + 15){
-    balanceMsg = `💡 ${esc(p2Name)} can treat the next coffee or dessert date! ♡`;
-   } else if(p2Paid > p1Paid + 15){
-    balanceMsg = `💡 ${esc(p1Name)} can treat the next date night! ♡`;
+   if(p1Paid > p2Paid + 500){
+    balanceMsg = `✧ ${esc(p2Name)} can treat the next coffee or dessert date! ♡`;
+   } else if(p2Paid > p1Paid + 500){
+    balanceMsg = `✧ ${esc(p1Name)} can treat the next date night! ♡`;
    } else {
-    balanceMsg = '✨ Beautifully balanced spending between both of you!';
+    balanceMsg = '✧ Beautifully balanced spending between both of you!';
    }
    $('expenseBalanceText').innerHTML = `<span>${details}</span><br><span style="font-size:11px;color:#8d6c7f">${balanceMsg}</span>`;
   }
