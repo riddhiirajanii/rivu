@@ -1,4 +1,3 @@
-
 {
   "version": 2,
   "installCommand": "npm install --omit=dev",
@@ -6,22 +5,36 @@
     "api/[...route].js": {
       "maxDuration": 30
     },
-  "api/items/[id].js": {
-    "maxDuration": 30
-  }, "api/realtime/send.js": {
-  "maxDuration": 30
-},
-"api/realtime/read.js": {
-  "maxDuration": 30
-},"api/push/public-key.js": {
-  "maxDuration": 30
-},
-"api/push/subscribe.js": {
-  "maxDuration": 30
-},
-"api/push/unsubscribe.js": {
-  "maxDuration": 30
-}
+    "api/items/[id].js": {
+      "maxDuration": 30
+    },
+    "api/realtime/send.js": {
+      "maxDuration": 30
+    },
+    "api/realtime/read.js": {
+      "maxDuration": 30
+    },
+    "api/push/public-key.js": {
+      "maxDuration": 30
+    },
+    "api/push/subscribe.js": {
+      "maxDuration": 30
+    },
+    "api/push/unsubscribe.js": {
+      "maxDuration": 30
+    },
+    "api/media/start.js": {
+      "maxDuration": 30
+    },
+    "api/media/chunk.js": {
+      "maxDuration": 30
+    },
+    "api/media/upload.js": {
+      "maxDuration": 30
+    },
+    "api/media/[id].js": {
+      "maxDuration": 30
+    }
   },
   "headers": [
     {

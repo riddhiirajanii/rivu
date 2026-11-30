@@ -1,51 +1,51 @@
 # RiVu — Vercel edition
 
-This package adapts the existing RiVu couples app for Vercel's serverless model.
+RiVu is a private couples app deployed as a static frontend plus Vercel serverless API.
 
 ## Architecture
 
-- Static app: `public/`
-- API: `api/[[...route]].js`
-- Database: Neon PostgreSQL
-- Chat and presence: authenticated HTTP polling (about every 3 seconds), rather than a persistent Socket.IO server. This is compatible with serverless functions and provides near-real-time updates.
-- Authentication: scrypt password hashes and HTTP-only, Secure/SameSite cookies.
+- Frontend: `public/`
+- API: `api/[...route].js` with explicit route wrappers for Vercel
+- App data: Neon PostgreSQL (accounts, messages, plans, memories, and private media metadata)
+- Image binaries: Google Drive in a private `RiVu Private Media` folder, accessed only by the backend
+- Chat and presence: authenticated HTTP polling
+- Authentication: scrypt password hashes and HTTP-only, Secure/SameSite cookies
+- Push notifications: Web Push with VAPID keys
 
-## Deploy to Vercel
+New photos are uploaded in 256 KiB resumable chunks through authenticated RiVu API routes. Google Drive files are not made public and no `webViewLink` or public permission is generated. When a signed-in RiVu member requests `/api/media/:id`, the API checks that they belong to the same RiVu room and streams the file from Drive.
 
-1. Create a free/paid PostgreSQL project at https://neon.tech and copy its pooled or direct connection string. It must include SSL.
-2. Create a **private** GitHub repository. Upload the contents of this folder (not the outer folder).
-3. Import that repository at https://vercel.com/new.
-4. In Vercel → Project → Settings → Environment Variables, add:
-   - `DATABASE_URL` = your Neon connection string
-   - `RIVU_INVITE_CODE` = a long, private invite code known only to the two of you
-   - `NODE_ENV` = `production`
-5. Deploy. Vercel will serve the `public` directory and route `/api/*` to the serverless API.
-6. Open the generated HTTPS URL and create/sign into your RiVu accounts.
+## Setup and deployment
 
-Do not put `.env`, database files, passwords, or private invite codes in GitHub. The `.env.example` is only a placeholder.
+Follow `DEPLOYMENT.md` and `GOOGLE-DRIVE-SETUP.md`. Do not commit `.env`, OAuth refresh tokens, database credentials, VAPID private keys, or migration backups.
 
-## Migrate your existing local RiVu data
+## Existing SQLite data
 
-The migration tool imports your existing SQLite room, users, sessions, bucket-list items, schedule, scrapbook, and messages into Neon.
+The original SQLite database files are retained under `data/` in this archive. The existing `migration/migrate-sqlite.cjs` remains available for the separate SQLite-to-Neon import.
 
-1. Keep a backup of your original `rivu-fullstack/data` folder.
-2. Copy the entire original `data` folder (including any `-wal` / `-shm` files if present) into this project folder.
-3. In this project folder, create a local `.env` file containing:
-   ```
-   DATABASE_URL=your_neon_connection_string
-   RIVU_INVITE_CODE=your_new_private_invite_code
-   NODE_ENV=production
-   ```
-4. Run `npm install` locally (this installs the migration-only SQLite dependency too).
-5. Run `npm run migrate:sqlite`.
-6. After the migration reports completion, delete the local `.env` before committing or uploading anything. Do not delete your original SQLite backup until you have checked the deployed app.
+## Migrate existing Base64 images
 
-The migration is safe to re-run for the same records (it skips existing IDs). Existing passwords are imported as password hashes; you can sign in using your previous usernames and passwords. Old browser sessions may not carry over, so sign in again.
+The new app continues to display old Base64 images until they are migrated. The migration script defaults to a read-only dry run:
 
-## Notes and limitations
+```bash
+npm install
+npm run migrate:images:drive
+```
 
-- Chat messages and presence update by polling, usually within a few seconds; this is not a persistent WebSocket connection.
-- The app uses one private RiVu room. Both people register with the same invite code.
-- The “sensitive” label in Heart Dump is not a separate privacy boundary; entries remain shared with the room.
-- Profile and scrapbook images are stored in PostgreSQL as data URLs. Keep images small.
-- Keep your Neon database credentials and invite code private. Back up Neon data before making schema changes.
+After configuring Google Drive credentials and deploying the updated app, run:
+
+```bash
+npm run migrate:images:drive -- --apply
+```
+
+Before changing any Neon image value, the script writes a local JSON backup containing the original Base64 images to `migration/backups/`. It uploads each image to Drive first, creates a `media_files` row second, and only then replaces the Base64 value with a private `/api/media/:id` reference. If an upload fails, that specific Neon value is left untouched. The backup is private and must not be committed or shared.
+
+Verify profile pictures, scrapbook photos, and doodles on both devices before deleting any backup. The migration does not delete original images from Neon until each corresponding Drive upload has succeeded and its new reference has been stored.
+
+## Important limits and privacy
+
+- Google Drive storage counts against the Google account's shared storage allowance (Drive, Gmail, and Photos). It is not unlimited.
+- Google API quotas and account storage limits still apply.
+- No app-side image compression is performed.
+- Image access is private to authenticated RiVu room members. Do not manually change the Drive folder or file sharing settings to "Anyone with the link".
+- Deleting a memory from RiVu does not currently delete its Drive file; this avoids accidental permanent data loss but may leave unused files in Drive.
+- The Heart Dump "sensitive" label is not a separate privacy boundary; entries remain shared with the room.

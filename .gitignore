@@ -7,3 +7,6 @@ data/
 *.sqlite-shm
 *.sqlite-wal
 .vercel/
+
+# Private backups created by the Google Drive image migration
+migration/backups/

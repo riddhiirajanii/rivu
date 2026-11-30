@@ -4,7 +4,8 @@
   "private": true,
   "description": "RiVu couples app for Vercel with Neon PostgreSQL and near-real-time chat",
   "scripts": {
-    "migrate:sqlite": "node migration/migrate-sqlite.cjs"
+    "migrate:sqlite": "node migration/migrate-sqlite.cjs",
+    "migrate:images:r2": "node migration/migrate-images-to-r2.cjs"
   },
   "engines": {
     "node": "22.x"
@@ -16,4 +17,3 @@
     "web-push": "^3.6.7"
   }
 }
-

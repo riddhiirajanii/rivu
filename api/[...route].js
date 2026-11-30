@@ -1,6 +1,8 @@
 const crypto = require("node:crypto");
 const { neon } = require("@neondatabase/serverless");
 const webpush = require("web-push");
+const { uploadToImgBB } = require("../lib/imgbb");
+const r2 = require("../lib/r2");
 
 const sql = neon(process.env.DATABASE_URL);
 const DAY = 86400000;
@@ -106,6 +108,31 @@ async function init() {
   await sql`
     CREATE INDEX IF NOT EXISTS push_subscriptions_room_user
     ON push_subscriptions(room_id, user_id)
+  `;
+
+  await sql`
+    CREATE TABLE IF NOT EXISTS media_files (
+      id BIGSERIAL PRIMARY KEY,
+      user_id BIGINT NOT NULL REFERENCES users(id) ON DELETE CASCADE,
+      room_id BIGINT NOT NULL REFERENCES rooms(id) ON DELETE CASCADE,
+      remote_url TEXT,
+      r2_key TEXT,
+      drive_file_id TEXT,
+      file_name TEXT NOT NULL,
+      mime_type TEXT NOT NULL,
+      size_bytes BIGINT NOT NULL,
+      created_at TEXT NOT NULL
+    )
+  `;
+
+  // Ensure support for external hosting (ImgBB) and R2.
+  await sql`ALTER TABLE media_files ADD COLUMN IF NOT EXISTS remote_url TEXT`;
+  await sql`ALTER TABLE media_files ADD COLUMN IF NOT EXISTS r2_key TEXT`;
+  try { await sql`ALTER TABLE media_files ALTER COLUMN drive_file_id DROP NOT NULL`; } catch (e) { /* already nullable */ }
+
+  await sql`
+    CREATE INDEX IF NOT EXISTS media_files_room_id
+    ON media_files(room_id, id)
   `;
 }
 
@@ -430,6 +457,104 @@ module.exports = async function handler(req, res) {
     }
 
 
+    // UPLOAD AN IMAGE (IMGBB AS PRIMARY, R2 AS FALLBACK).
+    if (req.method === "POST" && pathname === "media/upload") {
+      const name = clean(b.name || "rivu-image", 120) || "rivu-image";
+      const mimeType = clean(b.mimeType, 100).toLowerCase();
+      const encoded = typeof b.dataBase64 === "string" ? b.dataBase64 : "";
+
+      if (!/^image\/(jpeg|png|webp|gif|heic|heif|avif)$/.test(mimeType)) {
+        return res.status(400).json({ error: "Unsupported image type." });
+      }
+      if (!encoded) {
+        return res.status(400).json({ error: "No image data provided." });
+      }
+
+      let remoteUrl = null;
+      let r2Key = null;
+      let sizeBytes = 0;
+
+      if (process.env.IMGBB_API_KEY) {
+        const uploadResult = await uploadToImgBB(encoded, name);
+        remoteUrl = uploadResult.url;
+        sizeBytes = uploadResult.size || Buffer.from(encoded, "base64").length;
+      } else if (process.env.R2_ACCOUNT_ID) {
+        const buffer = Buffer.from(encoded, "base64");
+        sizeBytes = buffer.length;
+        r2Key = r2.createObjectKey(user.room_id, user.id, mimeType);
+        await r2.putObject(r2Key, buffer, mimeType);
+      } else {
+        return res.status(500).json({
+          error: "Photo storage is not configured. Please add IMGBB_API_KEY in your environment variables."
+        });
+      }
+
+      const [saved] = await sql`
+        INSERT INTO media_files(
+          user_id, room_id, remote_url, r2_key, file_name,
+          mime_type, size_bytes, created_at
+        )
+        VALUES(
+          ${user.id}, ${user.room_id}, ${remoteUrl}, ${r2Key},
+          ${name}, ${mimeType}, ${sizeBytes}, ${now()}
+        )
+        RETURNING id
+      `;
+
+      return res.json({
+        media: {
+          id: Number(saved.id),
+          url: `/api/media/${Number(saved.id)}`
+        }
+      });
+    }
+
+    // SERVE A SAVED IMAGE ONLY TO A SIGNED-IN MEMBER OF THIS ROOM.
+    const mediaMatch = pathname.match(/^media\/(\d+)$/);
+    if (mediaMatch && req.method === "GET") {
+      const mediaId = Number(mediaMatch[1]);
+      const rows = await sql`
+        SELECT remote_url, r2_key, mime_type
+        FROM media_files
+        WHERE id = ${mediaId} AND room_id = ${user.room_id}
+        LIMIT 1
+      `;
+      const media = rows[0];
+      if (!media) return res.status(404).json({ error: "Image not found." });
+
+      if (media.remote_url) {
+        res.statusCode = 302;
+        res.setHeader("Location", media.remote_url);
+        res.setHeader("Cache-Control", "public, max-age=31536000, immutable");
+        return res.end();
+      }
+
+      if (media.r2_key) {
+        const downloadUrl = r2.presignDownload(media.r2_key, 3600);
+        const r2Response = await fetch(downloadUrl);
+        if (!r2Response.ok || !r2Response.body) {
+          console.error("R2 image fetch error:", r2Response.status);
+          return res.status(502).json({ error: "Could not retrieve image from storage." });
+        }
+
+        res.statusCode = 200;
+        res.setHeader("Content-Type", media.mime_type || "image/jpeg");
+        res.setHeader("Cache-Control", "private, max-age=86400");
+        res.setHeader("X-Content-Type-Options", "nosniff");
+
+        const { Readable } = require("node:stream");
+        return new Promise((resolve, reject) => {
+          const stream = Readable.fromWeb(r2Response.body);
+          stream.on("error", reject);
+          res.on("finish", resolve);
+          res.on("error", reject);
+          stream.pipe(res);
+        });
+      }
+
+      return res.status(410).json({ error: "Image stored in older legacy format." });
+    }
+
     // GET VAPID PUBLIC KEY
     if (
       req.method === "GET" &&
@@ -556,9 +681,12 @@ module.exports = async function handler(req, res) {
     ) {
       const name = clean(b.name, 50);
 
-      const avatar = b.avatar === null
-        ? null
-        : clean(b.avatar, 500000);
+      const hasAvatarUpdate = Object.prototype.hasOwnProperty.call(b, "avatar");
+      const avatarInput = !hasAvatarUpdate
+        ? undefined
+        : (b.avatar === null
+          ? null
+          : (typeof b.avatar === "string" ? b.avatar : ""));
 
       if (!name) {
         return res.status(400).json({
@@ -566,15 +694,22 @@ module.exports = async function handler(req, res) {
         });
       }
 
-      if (
-        avatar &&
-        !/^data:image\/(png|jpeg|webp|gif);base64,/.test(avatar)
-      ) {
+      // Preserve an existing legacy Base64 avatar when only the name is edited.
+      // New image uploads must use private RiVu media URLs.
+      let avatar = user.avatar || null;
+      if (!hasAvatarUpdate) {
+        // Name-only profile update; keep the existing image without resending it.
+      } else if (avatarInput === null) {
+        avatar = null;
+      } else if (avatarInput === avatar) {
+        // No image change.
+      } else if (/^\/api\/media\/\d+$/.test(avatarInput)) {
+        avatar = avatarInput;
+      } else {
         return res.status(400).json({
-          error: "Please use a PNG, JPG, WEBP, or GIF image."
+          error: "Please upload the picture again."
         });
       }
-
 
       const [updated] = await sql`
         UPDATE users

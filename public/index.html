@@ -229,6 +229,40 @@ function connectSocket(){
  socket.on('item:deleted',x=>{for(let t of types)items[t]=items[t].filter(y=>y.id!==x.id);render()});
  socket.on('item:refresh',()=>{if(!window.__rivuRefreshing){window.__rivuRefreshing=true;Promise.all(types.map(loadType)).then(render).catch(()=>{}).finally(()=>{window.__rivuRefreshing=false})}});
 }
+async function compressImageIfNeeded(blob){
+ if(!blob||!blob.type||!blob.type.startsWith('image/')||blob.type==='image/gif')return blob;
+ return new Promise(resolve=>{
+  const img=new Image(),url=URL.createObjectURL(blob);
+  img.onload=()=>{
+   URL.revokeObjectURL(url);
+   const maxDim=1920;let w=img.width,h=img.height;
+   if(w<=maxDim&&h<=maxDim&&blob.size<1500000)return resolve(blob);
+   if(w>h&&w>maxDim){h=Math.round(h*maxDim/w);w=maxDim}
+   else if(h>maxDim){w=Math.round(w*maxDim/h);h=maxDim}
+   const cvs=document.createElement('canvas');cvs.width=w;cvs.height=h;
+   const ctx=cvs.getContext('2d');ctx.drawImage(img,0,0,w,h);
+   cvs.toBlob(opt=>resolve(opt||blob),'image/jpeg',0.85);
+  };
+  img.onerror=()=>{URL.revokeObjectURL(url);resolve(blob)};
+  img.src=url;
+ });
+}
+async function uploadImageBlob(blob,fileName='rivu-image'){
+ if(!blob||!blob.size)throw Error('Please choose a valid image.');
+ const opt=await compressImageIfNeeded(blob);
+ const mimeType=opt.type||'image/jpeg';
+ const buf=await opt.arrayBuffer();
+ const bytes=new Uint8Array(buf);
+ let binary='';
+ for(let i=0;i<bytes.length;i++)binary+=String.fromCharCode(bytes[i]);
+ const dataBase64=btoa(binary);
+ const res=await api('/api/media/upload',{
+  method:'POST',
+  body:JSON.stringify({name:fileName,mimeType,dataBase64})
+ });
+ if(!res?.media?.url)throw Error('Photo upload failed. Please try again.');
+ return res.media.url;
+}
 async function add(type,payload){let j=await api('/api/items',{method:'POST',body:JSON.stringify({type,payload})});if(!items[type].some(x=>x.id===j.item.id)){items[type].unshift(j.item);render()}}
 async function remove(id){await api('/api/items/'+id,{method:'DELETE'});for(let t of types)items[t]=items[t].filter(x=>x.id!==id);render()}
 function simple(t,id,empty,check=false){let a=items[t];$(id).innerHTML=a.length?a.map(x=>`<div class="item"><div class="item-main">${check?`<label><input type="checkbox" data-check="${t}" data-id="${x.id}" ${x.done?'checked':''}> <span class="${x.done?'done':''}">${esc(x.text)}</span></label>`:esc(x.text)}<div class="muted">${esc(x.author||'')}${x.createdAt?' · '+stamp(x.createdAt):''}</div></div><button class="light" data-del="${x.id}">×</button></div>`).join(''):`<div class="empty">${empty}</div>`}
@@ -285,7 +319,7 @@ document.addEventListener('submit',async e=>{
  let f=e.target.closest('form[data-kind]');if(!f)return;e.preventDefault();let t=f.dataset.kind,fd=new FormData(f),text=String(fd.get('text')||'').trim();if(!text)return;let payload={text};
  if(t==='schedule'){payload.time=fd.get('time');payload.date=fd.get('date');payload.who=fd.get('who')}
  if(t==='feelings'){payload.who=fd.get('who');payload.private=fd.has('private')}
- if(t==='scrapbook'){payload.note=fd.get('note')||'';let file=fd.get('photo');if(file?.size){payload.photo=await new Promise(resolve=>{let r=new FileReader();r.onload=()=>resolve(r.result);r.readAsDataURL(file)})}}
+ if(t==='scrapbook'){payload.note=fd.get('note')||'';let file=fd.get('photo');if(file?.size){payload.photo=await uploadImageBlob(file,file.name||'scrapbook-photo')}}
  try{await add(t,payload);f.reset();if(t==='schedule')f.elements.date.value=localDate()}catch(err){alert(err.message)}
 });
 $('chatForm').onsubmit=e=>{e.preventDefault();let text=$('chatInput').value.trim();if(!text)return;if(!socket?.connected){alert('Not connected to live chat. Check your connection and try again.');return}socket.emit('chat:send',text,ack=>{if(ack?.error)alert(ack.error);else $('chatInput').value=''})};
@@ -293,7 +327,7 @@ $('logout').onclick=async()=>{try{await api('/api/logout',{method:'POST'})}catch
 $('profileOpen').onclick=()=>{$('profileModal').classList.remove('hidden');$('profileName').value=me.name;$('profilePhoto').value='';paintProfile()};
 $('profileClose').onclick=()=>$('profileModal').classList.add('hidden');
 $('profilePhoto').onchange=()=>{let file=$('profilePhoto').files[0];if(!file)return;let r=new FileReader();r.onload=()=>{$('profilePreview').innerHTML=`<img src="${r.result}" class="profile-img" style="width:68px;height:68px">`};r.readAsDataURL(file)};
-$('profileForm').onsubmit=async e=>{e.preventDefault();let avatar=null,file=$('profilePhoto').files[0];if(file)avatar=await new Promise(resolve=>{let r=new FileReader();r.onload=()=>resolve(r.result);r.readAsDataURL(file)});else avatar=me.avatar||null;try{let j=await api('/api/profile',{method:'PATCH',body:JSON.stringify({name:$('profileName').value.trim(),avatar})});me=j.user;members=members.map(m=>m.id===me.id?{...m,...me}:m);paintProfile();$('profileModal').classList.add('hidden')}catch(err){alert(err.message)}};
+$('profileForm').onsubmit=async e=>{e.preventDefault();let file=$('profilePhoto').files[0];try{const patch={name:$('profileName').value.trim()};if(file)patch.avatar=await uploadImageBlob(file,file.name||'profile-picture');let j=await api('/api/profile',{method:'PATCH',body:JSON.stringify(patch)});me=j.user;members=members.map(m=>m.id===me.id?{...m,...me}:m);paintProfile();$('profileModal').classList.add('hidden')}catch(err){alert(err.message)}};
 function base64UrlToUint8Array(value){
  const padding='='.repeat((4-value.length%4)%4);
  const base64=(value+padding).replace(/-/g,'+').replace(/_/g,'/');
@@ -357,7 +391,7 @@ resizeCanvas();window.addEventListener('resize',()=>{if(currentPage==='draw')res
 function point(e){let r=c.getBoundingClientRect();return{x:e.clientX-r.left,y:e.clientY-r.top}}
 c.onpointerdown=e=>{down=true;last=point(e);c.setPointerCapture(e.pointerId)};c.onpointermove=e=>{if(!down)return;let p=point(e);ctx.beginPath();ctx.moveTo(last.x,last.y);ctx.lineTo(p.x,p.y);ctx.strokeStyle=erase?'#fffdfc':$('ink').value;ctx.lineWidth=erase?20:+$('brush').value;ctx.stroke();last=p};c.onpointerup=c.onpointercancel=()=>down=false;
 $('eraser').onclick=()=>{erase=!erase;$('eraser').textContent=erase?'Eraser ON':'Eraser'};$('clearDraw').onclick=()=>ctx.clearRect(0,0,c.width,c.height);
-$('saveDraw').onclick=async()=>{try{await add('draw',{image:c.toDataURL('image/jpeg',.6)});ctx.clearRect(0,0,c.width,c.height)}catch(e){alert(e.message)}};
+$('saveDraw').onclick=async()=>{try{const blob=await new Promise(resolve=>c.toBlob(resolve,'image/png'));const image=await uploadImageBlob(blob,'rivu-doodle.png');await add('draw',{image});ctx.clearRect(0,0,c.width,c.height)}catch(e){alert(e.message)}};
 window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();pendingInstall=e;let b=$('installApp');b.classList.remove('hidden')});
 $('installApp').onclick=async()=>{if(!pendingInstall)return;pendingInstall.prompt();await pendingInstall.userChoice;pendingInstall=null;$('installApp').classList.add('hidden')};
 start();
